@@ -1,294 +1,151 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Crank — Bicis, Café y Taller en Cuenca</title>
-<meta name="description" content="Crank: tienda de bicicletas, café de especialidad y taller mecánico multimarca en Cuenca, Ecuador. Ruta, MTB y gravel. Encuentra tu bici con nuestro asesor." />
-<meta property="og:title" content="Crank — Bicis, Café y Taller en Cuenca" />
-<meta property="og:description" content="Bicis de ruta, MTB y gravel, café de especialidad y mecánica multimarca en Cuenca, Ecuador." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="img/san-cristobal-w.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crank | Bicis, mecánica, rodadas y café en Cuenca</title>
+<meta name="description" content="Crank te ayuda a encontrar tu bici, la cuida en su taller y te lleva a rodar por Cuenca y el Azuay. Calendario de rodadas, rutas, guía ciclista y café.">
+<link rel="canonical" href="https://crankec.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crank EC">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Crank | Bicis, mecánica, rodadas y café en Cuenca">
+<meta property="og:description" content="Crank te ayuda a encontrar tu bici, la cuida en su taller y te lleva a rodar por Cuenca y el Azuay. Calendario de rodadas, rutas, guía ciclista y café.">
+<meta property="og:url" content="https://crankec.com/">
+<meta property="og:image" content="https://crankec.com/img/san-cristobal-w.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D2821">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/san-cristobal-w.jpg" media="(min-width: 861px)">
+<link rel="preload" as="image" href="img/san-cristobal-p.jpg" media="(max-width: 860px)">
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BikeStore", "name": "Crank EC", "url": "https://crankec.com/", "image": "https://crankec.com/img/tienda-crank.jpg", "telephone": "+593995430561", "email": "hola@crank.ec", "address": {"@type": "PostalAddress", "addressLocality": "Cuenca", "addressRegion": "Azuay", "addressCountry": "EC"}, "sameAs": ["https://instagram.com/crank.ec"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00"}]}</script>
 </head>
 <body data-page="inicio">
-
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <div id="site-header"></div>
-
-<!-- HERO — carrusel a pantalla completa. Las fotos y los pies de foto se
-     configuran en HERO_SLIDES, al inicio de site.js -->
-<header class="hero-cine">
-  <div class="hero-slides" id="heroSlides"></div>
-  <div class="hero-shade"></div>
-
-  <div class="container hero-foot">
-    <div class="hero-caption cap-in">
-      <span class="hero-cap-title" id="heroCapTitle">San Cristóbal</span>
-      <span class="hero-cap-place" id="heroCapPlace">Cuenca · Ecuador</span>
+<main id="contenido">
+<section class="hero" aria-label="Crank">
+  <h1 class="sr-only" data-en="Crank: bikes, workshop, rides and coffee in Cuenca, Ecuador">Crank: bicis, mecánica, rodadas y café en Cuenca, Ecuador</h1>
+  <div class="hero__slides" id="heroSlides"></div>
+  <div class="hero__shade"></div>
+  <div class="wrap hero__in">
+    <div class="hero__cap is-in" id="heroCap">
+      <p class="hero__place label" id="heroCapPlace"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 .6a3.9 3.9 0 00-3.9 3.9C2.1 7.6 6 11.4 6 11.4s3.9-3.8 3.9-6.9A3.9 3.9 0 006 .6zm0 5.3a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg><span id="heroCapPlaceText">Cuenca, Ecuador</span></p>
+      <p class="hero__title display" id="heroCapTitle">San Cristóbal</p>
     </div>
-    <div class="hero-actions">
-      <a href="#" class="btn btn-primary" data-advisor="compra">
-        Encuentra tu bici
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="bicis.html" class="btn btn-ghost">Ver la tienda</a>
+    <div class="hero__side">
+      <p class="hero__pitch" data-en="We help you find your bike, look after it in our workshop and take you riding. Coffee is on the house.">Te ayudamos a encontrar tu bici, la cuidamos en el taller y te llevamos a rodar. El café va por la casa.</p>
+      <div class="btn-row">
+        <a href="#rodadas" class="btn btn--lima"><span data-en="Upcoming rides">Próximas rodadas</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        <a href="viaje.html" class="btn btn--glass" data-en="Plan your trip">Arma tu viaje</a>
+      </div>
     </div>
   </div>
+  <div class="wrap"><div class="hero__bar">
+    <div class="hero__dots" id="heroDots"></div>
+    <span class="hero__count label" id="heroCount">01 / 04</span>
+    <a class="hero__scroll label" href="#rodadas"><span data-en="Ride calendar">Calendario de rodadas</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+  </div></div>
+</section>
 
-  <div class="hero-dots" id="heroDots"></div>
-</header>
-
-<!-- MARQUEE -->
-<div class="marquee">
-  <div class="marquee-track">
-    <span>BICIS<span class="dot"></span>CAFÉ<span class="dot"></span>MECÁNICA<span class="dot"></span>RUTA<span class="dot"></span>MTB<span class="dot"></span>GRAVEL<span class="dot"></span>CUENCA<span class="dot"></span></span>
-    <span>BICIS<span class="dot"></span>CAFÉ<span class="dot"></span>MECÁNICA<span class="dot"></span>RUTA<span class="dot"></span>MTB<span class="dot"></span>GRAVEL<span class="dot"></span>CUENCA<span class="dot"></span></span>
-  </div>
-</div>
-
-<!-- TIRA DE CONFIANZA -->
-<div class="trust-strip">
-  <div class="container">
-    <div class="trust-grid">
-      <div class="trust-item reveal"><div class="num">15+</div><div class="label">Marcas premium</div></div>
-      <div class="trust-item reveal"><div class="num">+10</div><div class="label">Años de mecánica</div></div>
-      <div class="trust-item reveal"><div class="num">100%</div><div class="label">Certificada</div></div>
-      <div class="trust-item reveal"><div class="num">7</div><div class="label">Días a la semana</div></div>
+<section class="sec sec--tight" id="rodadas" aria-labelledby="rod-t">
+  <div class="wrap homecal">
+    <div class="stack">
+      <h2 class="h2" id="rod-t" data-en="Upcoming rides.">Próximas rodadas.</h2>
+      <p class="lede" data-en="See what is coming, ask to be notified when the date is set and vote for the ride you want next.">Mira lo que viene, pide que te avisemos cuando haya fecha y vota la rodada que quieres que venga.</p>
+      <div class="btn-row">
+        <a class="btn btn--ink" href="eventos.html"><span data-en="Full calendar">Calendario completo</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        <a class="tlink" href="eventos.html#votar" data-en="Vote for the next ride">Vota la próxima rodada</a>
+      </div>
     </div>
-  </div>
-</div>
-
-<!-- COMPRA POR TU ESTILO -->
-<section id="estilos">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-eyebrow">Compra por tu estilo</div>
-      <h2 class="section-title">¿Dónde te gusta rodar?</h2>
-      <p class="section-desc">Elige tu terreno y te llevamos directo a las bicis que encajan contigo.</p>
-    </div>
-    <div class="segments-grid">
-      <a class="segment reveal" href="bicis.html?estilo=ruta#tienda">
-        <img src="img/ruta-peloton.jpg" alt="Ruta" loading="lazy">
-        <div class="seg-kicker">Asfalto</div>
-        <h3>Ruta</h3>
-        <p>Velocidad pura y subidas de puerto.</p>
-        <span class="seg-arrow">Ver bicis de ruta →</span>
-      </a>
-      <a class="segment reveal" href="bicis.html?estilo=mtb#tienda">
-        <img src="img/mtb-rocas.jpg" alt="MTB" loading="lazy">
-        <div class="seg-kicker">Montaña</div>
-        <h3>MTB</h3>
-        <p>Adrenalina en cada sendero de los Andes.</p>
-        <span class="seg-arrow">Ver MTB →</span>
-      </a>
-      <a class="segment reveal" href="bicis.html?estilo=gravel#tienda">
-        <img src="img/gravel-puente.jpg" alt="Gravel" loading="lazy">
-        <div class="seg-kicker">All-road</div>
-        <h3>Gravel</h3>
-        <p>Aventura sin límites, asfalto y trocha.</p>
-        <span class="seg-arrow">Ver gravel →</span>
-      </a>
-      <a class="segment reveal" href="bicis.html?estilo=urbano#tienda">
-        <img src="img/atardecer-ruta.jpg" alt="Urbano" loading="lazy">
-        <div class="seg-kicker">Ciudad</div>
-        <h3>Urbano / Commuter</h3>
-        <p>Moverte por Cuenca con estilo.</p>
-        <span class="seg-arrow">Ver urbanas →</span>
-      </a>
-      <a class="segment reveal" href="bicis.html?estilo=bikepacking#tienda">
-        <img src="img/bikepacking-mirador.jpg" alt="Bikepacking" loading="lazy">
-        <div class="seg-kicker">Aventura</div>
-        <h3>Bikepacking</h3>
-        <p>Listas para cargar y desaparecer días.</p>
-        <span class="seg-arrow">Ver setup →</span>
-      </a>
-      <a class="segment reveal" href="bicis.html?estilo=ninos#tienda">
-        <img src="img/equipo-crank.jpg" alt="Niños" loading="lazy">
-        <div class="seg-kicker">Familia</div>
-        <h3>Niños</h3>
-        <p>Su primera bici, segura y a su medida.</p>
-        <span class="seg-arrow">Ver para niños →</span>
-      </a>
-    </div>
+    <div class="evlist" data-rodadas="3"></div>
   </div>
 </section>
 
-<!-- DISPARADORES DE INTENCIÓN -->
-<section class="bg-soft-section" id="intencion">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-eyebrow">¿Qué te trae a Crank?</div>
-      <h2 class="section-title">Empecemos por lo que necesitas.</h2>
-      <p class="section-desc">Elige tu momento y nuestro asesor arma el mensaje perfecto para coordinar por WhatsApp.</p>
+<section class="sec sec--sand" aria-labelledby="pil-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="pil-t" data-en="More than a shop that sells you a bike.">Más que una tienda que te vende una bici.</h2>
+      <p data-en="We ride these roads every week. That is why we would rather advise you, fix your bike properly and take you out to ride.">Rodamos estas carreteras cada semana. Por eso preferimos asesorarte, dejar tu bici a punto y sacarte a rodar.</p>
     </div>
-    <div class="intent-grid">
-      <a href="#" class="intent reveal" data-advisor="compra" data-intencion="Quiero mi primera bici">
-        <span class="intent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5L9 8h6l3.5 9.5M9 8l-2-3"/></svg></span>
-        <strong>Quiero mi primera bici</strong><span>Te guiamos de cero, sin tecnicismos.</span>
-      </a>
-      <a href="#" class="intent reveal" data-advisor="compra" data-intencion="Subir de nivel / competir">
-        <span class="intent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></span>
-        <strong>Subir de nivel / competir</strong><span>Más rendimiento, mejores componentes.</span>
-      </a>
-      <a href="#" class="intent reveal" data-advisor="compra" data-intencion="Entrar al gravel / bikepacking" data-estilo="gravel">
-        <span class="intent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l4 4M21 6l-4 4M3 18l4-4M21 18l-4-4"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <strong>Entrar al gravel / bikepacking</strong><span>Tu pase a la aventura sin ataduras.</span>
-      </a>
-      <a href="#" class="intent reveal" data-advisor="taller">
-        <span class="intent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></span>
-        <strong>Mi bici necesita servicio</strong><span>Agenda el taller en 4 pasos.</span>
-      </a>
-      <a href="#" class="intent reveal" data-advisor="taller" data-servicio="tubeless">
-        <span class="intent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20"/></svg></span>
-        <strong>Reemplazar una pieza</strong><span>Repuestos y montaje multimarca.</span>
-      </a>
-      <a href="#" class="intent reveal" data-advisor="compra" data-intencion="Volver a rodar">
-        <span class="intent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg></span>
-        <strong>Volver a rodar</strong><span>Retomamos contigo a tu ritmo.</span>
-      </a>
-      <a href="#" class="intent reveal" data-advisor="compra" data-intencion="Regalar una bici">
-        <span class="intent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8S10 3 7.5 3 5 6 12 8zM12 8s2-5 4.5-5S19 6 12 8z"/></svg></span>
-        <strong>Regalar una bici</strong><span>Te ayudamos a acertar con el regalo.</span>
-      </a>
-      <a href="cafe.html#rewards" class="intent reveal">
-        <span class="intent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v4a4 4 0 01-4 4H8a4 4 0 01-4-4z"/><path d="M8 12v8h8v-8M2 8h20"/></svg></span>
-        <strong>Solo vine por el café</strong><span>Y a sumar sellos en tu Crank Pass.</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- POR QUÉ CRANK -->
-<section id="porque">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-eyebrow">Por qué Crank</div>
-      <h2 class="section-title">No es solo una tienda de bicis.</h2>
-      <p class="section-desc">Es el punto de encuentro de la comunidad ciclista de Cuenca.</p>
-    </div>
-    <div class="diff-grid">
-      <div class="diff reveal">
-        <div class="diff-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7L9 18l-5-5"/></svg></div>
-        <h4>Multimarca de verdad</h4>
-        <p>15+ marcas premium y soporte para casi cualquier bici, sea cual sea su origen.</p>
-      </div>
-      <div class="diff reveal">
-        <div class="diff-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg></div>
-        <h4>Mecánica certificada +10 años</h4>
-        <p>Manos expertas que han visto de todo. Tu bici en las mejores manos de Cuenca.</p>
-      </div>
-      <div class="diff reveal">
-        <div class="diff-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z"/></svg></div>
-        <h4>Distribución oficial</h4>
-        <p>Garantía real y repuestos originales. Representantes oficiales de marcas líderes.</p>
-      </div>
-      <div class="diff reveal">
-        <div class="diff-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v4a4 4 0 01-4 4H8a4 4 0 01-4-4z"/><path d="M8 12v8h8v-8M2 8h20"/></svg></div>
-        <h4>Baristas que pedalean</h4>
-        <p>Café de especialidad ecuatoriano preparado por gente que entiende de rodar.</p>
-      </div>
-      <div class="diff reveal">
-        <div class="diff-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21v-2a5 5 0 015-5h4a5 5 0 015 5v2M16 14h1a4 4 0 014 4v1"/></svg></div>
-        <h4>Comunidad y rides</h4>
-        <p>Salidas grupales, clínicas y eventos cada semana. Nunca ruedas solo.</p>
-      </div>
-      <div class="diff reveal">
-        <div class="diff-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v4a4 4 0 01-4 4H8a4 4 0 01-4-4z"/><circle cx="12" cy="17" r="3"/></svg></div>
-        <h4>Crank Pass</h4>
-        <p>Programa de fidelidad digital: acumula sellos y gana café, servicios y descuentos.</p>
+    <div class="pillars__grid">
+      <ul class="pillars__list pillars__list--5">
+        <li><a href="bicis.html"><img class="pillars__thumb" src="img/pinarello-perfil.jpg" srcset="img/sm/pinarello-perfil.jpg 640w, img/pinarello-perfil.jpg 790w" sizes="84px" alt="" width="790" height="1023" loading="lazy" decoding="async"><span class="pillars__name" data-en="Advice">Asesoría</span><span class="pillars__desc" data-en="We help you find the right bike for how and where you ride.">Te ayudamos a encontrar la bici correcta para cómo y dónde ruedas.</span><span class="pillars__go"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></li>
+        <li><a href="taller.html"><img class="pillars__thumb" src="img/taller-llanta.jpg" srcset="img/sm/taller-llanta.jpg 640w, img/taller-llanta.jpg 640w" sizes="84px" alt="" width="640" height="1136" loading="lazy" decoding="async"><span class="pillars__name" data-en="Workshop">Mecánica</span><span class="pillars__desc" data-en="Our own multi-brand workshop, with tracking for every job.">Taller propio y multimarca, con seguimiento de cada trabajo.</span><span class="pillars__go"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></li>
+        <li><a href="viaje.html"><img class="pillars__thumb" src="img/cajas-carretera.jpg" srcset="img/sm/cajas-carretera.jpg 640w, img/cajas-carretera.jpg 980w" sizes="84px" alt="" width="980" height="1226" loading="lazy" decoding="async"><span class="pillars__name" data-en="Trips">Viajes</span><span class="pillars__desc" data-en="Routes around Cuenca and a planner to build your trip day by day.">Rutas alrededor de Cuenca y un armador para planear tu viaje día por día.</span><span class="pillars__go"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></li>
+        <li><a href="eventos.html"><img class="pillars__thumb" src="img/grupo-cojitambo.jpg" srcset="img/sm/grupo-cojitambo.jpg 640w, img/grupo-cojitambo.jpg 1344w" sizes="84px" alt="" width="1344" height="896" loading="lazy" decoding="async"><span class="pillars__name" data-en="Community">Comunidad</span><span class="pillars__desc" data-en="Group rides all year. Here you never ride alone.">Rodadas todo el año. Aquí nunca ruedas solo.</span><span class="pillars__go"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></li>
+        <li><a href="cafe.html"><img class="pillars__thumb" src="img/cafe-no-coffee-no-ride.jpg" srcset="img/sm/cafe-no-coffee-no-ride.jpg 640w, img/cafe-no-coffee-no-ride.jpg 821w" sizes="84px" alt="" width="821" height="1339" loading="lazy" decoding="async"><span class="pillars__name" data-en="Coffee">Café</span><span class="pillars__desc" data-en="Always on the house. No coffee, no ride.">Siempre por cuenta de la casa. No coffee, no ride.</span><span class="pillars__go"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a></li>
+      </ul>
+      <div class="pillars__media" aria-hidden="true">
+        <img src="img/pinarello-perfil.jpg" srcset="img/sm/pinarello-perfil.jpg 640w, img/pinarello-perfil.jpg 790w" sizes="(max-width: 900px) 1px, 40vw" alt="" width="790" height="1023" loading="lazy" decoding="async"><img src="img/taller-llanta.jpg" srcset="img/sm/taller-llanta.jpg 640w, img/taller-llanta.jpg 640w" sizes="(max-width: 900px) 1px, 40vw" alt="" width="640" height="1136" loading="lazy" decoding="async"><img src="img/cajas-carretera.jpg" srcset="img/sm/cajas-carretera.jpg 640w, img/cajas-carretera.jpg 980w" sizes="(max-width: 900px) 1px, 40vw" alt="" width="980" height="1226" loading="lazy" decoding="async"><img src="img/grupo-cojitambo.jpg" srcset="img/sm/grupo-cojitambo.jpg 640w, img/grupo-cojitambo.jpg 1344w" sizes="(max-width: 900px) 1px, 40vw" alt="" width="1344" height="896" loading="lazy" decoding="async"><img src="img/cafe-no-coffee-no-ride.jpg" srcset="img/sm/cafe-no-coffee-no-ride.jpg 640w, img/cafe-no-coffee-no-ride.jpg 821w" sizes="(max-width: 900px) 1px, 40vw" alt="" width="821" height="1339" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROCESO -->
-<section class="bg-deep-section" id="proceso">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-eyebrow">Cómo funciona</div>
-      <h2 class="section-title">Tu bici en 3 pasos.</h2>
+<section class="sec" aria-labelledby="via-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="via-t" data-en="Build your trip.">Arma tu viaje.</h2>
+      <p data-en="Routes from 2 to 3 hours up to full days, each with distance, climbing, time and difficulty. Choose your days and level and we suggest a plan.">Rutas de 2 a 3 horas hasta jornadas completas, cada una con distancia, desnivel, tiempo y dificultad. Elige tus días y tu nivel y te sugerimos un plan.</p>
     </div>
-    <div class="process-grid">
-      <div class="process-step reveal">
-        <div class="step-num">01</div>
-        <h4>Asesoría</h4>
-        <p>Cuéntanos tu estilo, nivel y presupuesto. Te recomendamos la bici ideal, sin presión.</p>
-      </div>
-      <div class="process-step reveal">
-        <div class="step-num">02</div>
-        <h4>Bike fit / prueba</h4>
-        <p>Pruebas la bici y ajustamos tu posición para que sea cómoda y eficiente desde el día uno.</p>
-      </div>
-      <div class="process-step reveal">
-        <div class="step-num">03</div>
-        <h4>A rodar</h4>
-        <p>Te la entregamos lista y te sumamos a la comunidad de rides Crank.</p>
-      </div>
+    <div class="rgrid" data-routes="cumbe,cojitambo,cajas"></div>
+    <div class="btn-row mt">
+      <a class="btn btn--ink" href="viaje.html"><span data-en="Open the trip planner">Abrir el armador de viajes</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a class="tlink" href="guia.html" data-en="Cuenca cycling guide">Guía ciclista de Cuenca</a>
     </div>
   </div>
 </section>
 
-<!-- PRUEBA SOCIAL -->
-<section id="resenas">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-eyebrow">Lo que dicen</div>
-      <div class="rating-badge"><span class="stars">★★★★★</span><span class="score">5.0</span><span class="count">basado en reseñas de la comunidad</span></div>
-      <h2 class="section-title">Ciclistas de Cuenca.</h2>
+<section class="sec on-dark" aria-labelledby="trk-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="trk-t" data-en="A workshop you can follow.">Un taller que puedes seguir.</h2>
+      <p data-en="Every bike gets a work order. You approve the job before we start and we message you when it is ready.">Cada bici entra con una orden de trabajo. Apruebas antes de que empecemos y te avisamos cuando está lista.</p>
     </div>
-    <div class="placeholder-note">⚠ EJEMPLOS — reemplazar por reseñas reales de Google / Instagram</div>
-    <div class="testimonials-grid">
-      <div class="testimonial reveal">
-        <div class="stars">★★★★★</div>
-        <p>“Me armaron la gravel de mis sueños y me sumé a los rides del domingo. La mejor decisión.”</p>
-        <div class="who"><div class="avatar">M</div><div><strong>Mateo V.</strong><span>Gravel · Cuenca</span></div></div>
-      </div>
-      <div class="testimonial reveal">
-        <div class="stars">★★★★★</div>
-        <p>“El bike fit me cambió la vida, adiós dolor de espalda. Y el café es de otro nivel.”</p>
-        <div class="who"><div class="avatar">D</div><div><strong>Daniela R.</strong><span>Ruta · Cuenca</span></div></div>
-      </div>
-      <div class="testimonial reveal">
-        <div class="stars">★★★★★</div>
-        <p>“Mecánicos que saben de verdad. Dejé mi MTB hecha un desastre y me la entregaron impecable.”</p>
-        <div class="who"><div class="avatar">S</div><div><strong>Sebastián L.</strong><span>MTB · El Cajas</span></div></div>
-      </div>
+    <div class="trk" data-tracker></div>
+    <div class="btn-row mt">
+      <a class="btn btn--lima" href="#" data-advisor="taller"><span data-en="Book your service">Agenda tu servicio</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a class="tlink" href="taller.html" data-en="Services and prices">Servicios y precios</a>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="bg-soft-section" id="faq">
-  <div class="container">
-    <div class="section-header" style="text-align:center;margin:0 auto 40px;">
-      <div class="section-eyebrow center">Preguntas frecuentes</div>
-      <h2 class="section-title">Antes de rodar.</h2>
+<section class="sec" aria-labelledby="ind-t">
+  <div class="wrap split split--rev">
+    <div class="split__body">
+      <h2 class="h2" id="ind-t" data-en="Wear the ride.">Ponte la rodada.</h2>
+      <p class="lede" data-en="Crank kit and each ride's own edition, alongside Universal Colours technical apparel.">Indumentaria Crank y la edición de cada rodada, junto a la ropa técnica de Universal Colours.</p>
+      <a class="tlink" href="bicis.html#indumentaria"><span data-en="See apparel">Ver indumentaria</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
     </div>
-    <div class="faq-list">
-      <div class="faq-item"><button class="faq-q">¿Tienen garantía las bicis? <span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Sí. Al ser distribuidores oficiales, todas nuestras bicis y componentes cuentan con garantía de marca y soporte local en Cuenca.</div></div></div>
-      <div class="faq-item"><button class="faq-q">¿Hacen envíos a todo el Ecuador? <span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Sí, enviamos a todo el país. Coordinamos el despacho por WhatsApp al confirmar tu pedido.</div></div></div>
-      <div class="faq-item"><button class="faq-q">¿Trabajan todas las marcas y repuestos? <span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Somos un taller multimarca: trabajamos Shimano, SRAM, Campagnolo, Fox, RockShox y más. Si no tenemos el repuesto, te ayudamos a conseguirlo.</div></div></div>
-      <div class="faq-item"><button class="faq-q">¿Ofrecen financiamiento? <span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Aceptamos transferencia bancaria y tarjetas. Escríbenos por WhatsApp para conocer opciones de pago disponibles.</div></div></div>
-      <div class="faq-item"><button class="faq-q">¿Cómo agendo un servicio de taller? <span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Usa el asesor de taller o el formulario en la página de Taller: eliges servicio, fecha y nos llega tu solicitud por WhatsApp.</div></div></div>
-      <div class="faq-item"><button class="faq-q">¿Cómo funciona el Crank Pass? <span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Es un pase digital para tu Apple/Google Wallet. Sumas un sello por cada visita, café o servicio y canjeas recompensas a los 3, 5 y 10 sellos.</div></div></div>
+    <div class="trio">
+      <figure><img src="img/camiseta-pucara.jpg" srcset="img/sm/camiseta-pucara.jpg 640w, img/camiseta-pucara.jpg 980w" sizes="(max-width: 900px) 50vw, 20vw" alt="Camiseta del Epic Ride Pucará vista de espaldas" width="980" height="1054" loading="lazy" decoding="async"></figure>
+      <figure><img src="img/indumentaria-chalecos.jpg" srcset="img/sm/indumentaria-chalecos.jpg 640w, img/indumentaria-chalecos.jpg 980w" sizes="(max-width: 900px) 50vw, 20vw" alt="Chalecos en la tienda Crank" width="980" height="1141" loading="lazy" decoding="async"></figure>
+      <figure><img src="img/indumentaria-caramanola-medias.jpg" srcset="img/sm/indumentaria-caramanola-medias.jpg 640w, img/indumentaria-caramanola-medias.jpg 1092w" sizes="(max-width: 900px) 50vw, 20vw" alt="Caramañola y medias Crank" width="1092" height="1092" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
 
-<!-- FRANJA CTA -->
-<div class="cta-band">
-  <div class="container">
-    <h2>¿Listo para encontrar tu bici?</h2>
-    <p>Responde unas preguntas rápidas y te armamos una recomendación a tu medida.</p>
-    <a href="#" class="btn" data-advisor="compra">Abrir el asesor Crank</a>
+<section class="sec sec--sand" aria-labelledby="visit-t">
+  <div class="wrap visit">
+    <div class="visit__media"><img src="img/tienda-entrada.jpg" srcset="img/sm/tienda-entrada.jpg 640w, img/tienda-entrada.jpg 1092w" sizes="(max-width: 900px) 100vw, 56vw" alt="Entrada de la tienda Crank" width="1092" height="1092" loading="lazy" decoding="async"></div>
+    <div class="visit__body">
+      <h2 class="h2" id="visit-t" data-en="Come by the shop.">Pasa por la tienda.</h2>
+      <p class="lede" data-en="Come for a coffee, see the bikes up close and tell us what you want to ride.">Ven por un café, mira las bicis de cerca y cuéntanos qué quieres rodar.</p>
+      <p class="label" data-status></p>
+      <ul data-hours="short"></ul>
+      <div class="btn-row">
+        <a class="btn btn--ink" href="https://wa.me/593995430561?text=Hola%20Crank%21%20Quiero%20pasar%20por%20la%20tienda." target="_blank" rel="noopener" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</a>
+        <a class="tlink" href="contacto.html"><span data-en="Contact">Contacto</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
   </div>
-</div>
-
+</section>
+</main>
 <div id="site-footer"></div>
-
 <script src="site.js" defer></script>
 </body>
 </html>

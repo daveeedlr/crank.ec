@@ -1,60 +1,89 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Eventos y Rides — Crank Cuenca</title>
-<meta name="description" content="Calendario de rides, clínicas y eventos de Crank en Cuenca: salidas grupales, Female Rides, clínicas de mecánica y rides de larga distancia. Reserva tu cupo." />
-<meta property="og:title" content="Eventos y Rides — Crank Cuenca" />
-<meta property="og:description" content="Salidas grupales, clínicas y eventos ciclistas en Cuenca, Ecuador. Reserva tu cupo por WhatsApp." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="img/cyclists-paceline.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de rodadas en Cuenca | Crank</title>
+<meta name="description" content="Calendario de rodadas de Crank en Cuenca y el Azuay. Inscríbete, añade las fechas a tu calendario y vota la próxima rodada.">
+<link rel="canonical" href="https://crankec.com/eventos.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crank EC">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Calendario de rodadas en Cuenca | Crank">
+<meta property="og:description" content="Calendario de rodadas de Crank en Cuenca y el Azuay. Inscríbete, añade las fechas a tu calendario y vota la próxima rodada.">
+<meta property="og:url" content="https://crankec.com/eventos.html">
+<meta property="og:image" content="https://crankec.com/img/evento-salida.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D2821">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body data-page="eventos">
-
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <div id="site-header"></div>
-
-<!-- PAGE HERO -->
-<header class="page-hero">
-  <div class="page-hero-bg" style="background-image:url('img/evento-salida.jpg');"></div>
-  <div class="container">
-    <div class="section-eyebrow">Eventos</div>
-    <h1>Próximos rides <span class="accent">&amp; eventos.</span></h1>
-    <p>Salidas grupales, clínicas, eventos y rides de larga distancia. Reserva tu cupo por WhatsApp o pásate por la tienda.</p>
-    <div class="hero-actions" style="margin-top:28px;">
-      <a href="#calendario" class="btn btn-primary">Ver calendario</a>
-      <a href="cafe.html#rewards" class="btn btn-outline">Únete a la comunidad</a>
+<main id="contenido">
+<header class="phero"><div class="phero__grid">
+  <div class="phero__text">
+    <h1 class="phero__title display" data-en="Ride calendar">Calendario de rodadas</h1>
+    <p class="lede" data-en="Group rides, women-only rides and long-distance challenges. See what is coming, ask to be notified and vote for what comes next.">Salidas grupales, rodadas solo de mujeres y retos de fondo. Mira lo que viene, pide que te avisemos y vota lo que sigue.</p>
+    <div class="btn-row">
+      <a href="#calendario" class="btn btn--lima"><span data-en="See the dates">Ver las fechas</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a href="#votar" class="btn btn--line" data-en="Vote for the next ride">Vota la próxima rodada</a>
     </div>
+    <ul class="phero__facts label"><li data-en="Road, gravel and MTB">Ruta, gravel y MTB</li><li data-en="Start point: Crank">Punto de partida: Crank</li><li data-en="Coffee when you get back">Café a la vuelta</li></ul>
   </div>
-</header>
+  <div class="phero__media"><img src="img/evento-salida.jpg" srcset="img/sm/evento-salida.jpg 640w, img/evento-salida.jpg 1800w" sizes="(max-width: 860px) 100vw, 42vw" alt="Ciclistas reunidos antes de la salida de una rodada" width="1800" height="1200" fetchpriority="high" decoding="async"></div>
+</div></header>
 
-<!-- CALENDARIO -->
-<section id="calendario">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-eyebrow">Calendario</div>
-      <h2 class="section-title">Apúntate y rueda.</h2>
-      <p class="section-desc">Cupos limitados. Reserva con anticipación para asegurar tu lugar en el pelotón.</p>
+<section class="sec" id="calendario" aria-labelledby="cal-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="cal-t" data-en="What's coming up.">Lo que viene.</h2>
+      <p data-en="Each ride appears in its month. The exact day is announced on WhatsApp and Instagram: ask us to notify you and you will be the first to know.">Cada rodada aparece en su mes. El día exacto se anuncia por WhatsApp e Instagram: pide que te avisemos y te enteras primero.</p>
     </div>
-    <div class="events-list" id="eventsList"></div>
+    <div class="calwrap">
+      <div class="cal" id="calGrid"></div>
+      <div>
+        <div class="chips" id="calTypes" role="group" aria-label="Tipo de rodada"></div>
+        <div class="evlist" data-rodadas></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- FRANJA CTA -->
-<div class="cta-band">
-  <div class="container">
-    <h2>¿Quieres organizar un ride?</h2>
-    <p>Escríbenos y armamos una salida a tu medida: ruta, nivel y café incluido.</p>
-    <a href="https://wa.me/593995430561?text=Hola%20Crank!%20Quiero%20organizar%20un%20ride." target="_blank" rel="noopener" class="btn">Escríbenos por WhatsApp</a>
+<section class="sec on-dark" id="votar" aria-labelledby="vot-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="vot-t" data-en="You choose the next ride.">Tú eliges la próxima rodada.</h2>
+      <p data-en="Pick up to three. Your votes go to Crank on WhatsApp and the most requested rides go on the calendar.">Elige hasta tres. Tus votos llegan a Crank por WhatsApp y las más pedidas entran al calendario.</p>
+    </div>
+    <div data-votes></div>
   </div>
-</div>
+</section>
 
+<section class="sec" id="archivo" aria-labelledby="arch-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="arch-t" data-en="Already ridden.">Ya rodamos.</h2>
+      <p data-en="Distance and climbing as published on each ride's poster.">Distancia y desnivel tal como salieron en el cartel de cada rodada.</p>
+    </div>
+    <div class="posters">
+      <article class="poster"><div class="poster__img"><img src="img/cartel-epic-ride-pucara.jpg" srcset="img/sm/cartel-epic-ride-pucara.jpg 640w, img/cartel-epic-ride-pucara.jpg 980w" sizes="(max-width: 1000px) 50vw, 25vw" alt="Cartel del Epic Ride Pucará 2026" width="980" height="1226" loading="lazy" decoding="async"></div><div><p class="poster__date label" data-en="October 2026">Octubre de 2026</p><h3 class="poster__name">Epic Ride Pucará</h3></div><p class="poster__note" data-en="50 km and 2,500 m of climbing to the Sucursal del Cielo. Our fourth anniversary.">50 km y 2.500 m de desnivel hasta la Sucursal del Cielo. Nuestro cuarto aniversario.</p></article>
+      <article class="poster"><div class="poster__img"><img src="img/cartel-ingapirca.jpg" srcset="img/sm/cartel-ingapirca.jpg 640w, img/cartel-ingapirca.jpg 865w" sizes="(max-width: 1000px) 50vw, 25vw" alt="Cartel del ride a Ingapirca" width="865" height="1100" loading="lazy" decoding="async"></div><div><p class="poster__date label" data-en="19 April 2026">19 de abril de 2026</p><h3 class="poster__name">Ingapirca MTB & Gravel</h3></div><p class="poster__note" data-en="76 km and 1,393 m along the railway route.">76 km y 1.393 m por la ruta del tren.</p></article>
+      <article class="poster"><div class="poster__img"><img src="img/cartel-first-long-ride.jpg" srcset="img/sm/cartel-first-long-ride.jpg 640w, img/cartel-first-long-ride.jpg 856w" sizes="(max-width: 1000px) 50vw, 25vw" alt="Cartel del First Long Ride" width="856" height="1100" loading="lazy" decoding="async"></div><div><p class="poster__date label" data-en="22 February 2026">22 de febrero de 2026</p><h3 class="poster__name">First Long Ride</h3></div><p class="poster__note" data-en="88 km and 1,562 m around Cojitambo.">88 km y 1.562 m por Cojitambo.</p></article>
+      <article class="poster"><div class="poster__img"><img src="img/cartel-last-dance.jpg" srcset="img/sm/cartel-last-dance.jpg 640w, img/cartel-last-dance.jpg 853w" sizes="(max-width: 1000px) 50vw, 25vw" alt="Cartel de The Last Dance" width="853" height="1100" loading="lazy" decoding="async"></div><div><p class="poster__date label" data-en="28 December 2025">28 de diciembre de 2025</p><h3 class="poster__name">The Last Dance</h3></div><p class="poster__note" data-en="168 km and 3,699 m over three climbs, self-supported.">168 km y 3.699 m en tres puertos, autoabastecido.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec--lima band" aria-labelledby="cta-t"><div class="wrap band__in">
+  <div><h2 class="display band__title" id="cta-t" data-en="Want a ride for your group?">¿Una rodada para tu grupo?</h2><p data-en="Message us and we put together a ride to suit you: route, level and coffee included.">Escríbenos y armamos una salida a tu medida: ruta, nivel y café incluido.</p></div>
+  <a href="https://wa.me/593995430561?text=Hola%20Crank%21%20Quiero%20organizar%20una%20rodada%20para%20mi%20grupo." target="_blank" rel="noopener" class="btn btn--ink"><span data-en="Message us on WhatsApp">Escríbenos por WhatsApp</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+</div></section>
+</main>
 <div id="site-footer"></div>
-
 <script src="site.js" defer></script>
 </body>
 </html>

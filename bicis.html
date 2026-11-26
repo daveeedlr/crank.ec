@@ -1,138 +1,88 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bicis y Tienda — Crank Cuenca</title>
-<meta name="description" content="Bicicletas de ruta, MTB y gravel, accesorios y café en Crank Cuenca. Filtra por disciplina, compara y compra. Envíos a todo Ecuador." />
-<meta property="og:title" content="Bicis y Tienda — Crank Cuenca" />
-<meta property="og:description" content="Catálogo curado de bicicletas y accesorios. Ruta, MTB, gravel y más en Cuenca, Ecuador." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="img/bike-road.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuentra tu bici con asesoría | Crank</title>
+<meta name="description" content="Te asesoramos para encontrar tu bici de ruta, MTB o gravel. Distribución oficial Pinarello y Cube, bike fit e indumentaria.">
+<link rel="canonical" href="https://crankec.com/bicis.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crank EC">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Encuentra tu bici con asesoría | Crank">
+<meta property="og:description" content="Te asesoramos para encontrar tu bici de ruta, MTB o gravel. Distribución oficial Pinarello y Cube, bike fit e indumentaria.">
+<meta property="og:url" content="https://crankec.com/bicis.html">
+<meta property="og:image" content="https://crankec.com/img/ruta-carrera.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D2821">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body data-page="bicis">
-
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <div id="site-header"></div>
-
-<!-- PAGE HERO -->
-<header class="page-hero">
-  <div class="page-hero-bg" style="background-image:url('img/ruta-carrera.jpg');"></div>
-  <div class="container">
-    <div class="section-eyebrow">Bicis &amp; Tienda</div>
-    <h1>Una bici para <span class="accent">cada terreno.</span></h1>
-    <p>Desde el asfalto de la avenida hasta los senderos de El Cajas. Filtra por estilo, compara y arma tu pedido — o deja que el asesor te recomiende.</p>
-    <div class="hero-actions" style="margin-top:28px;">
-      <a href="#" class="btn btn-primary" data-advisor="compra">Encuentra tu bici</a>
-      <a href="#tienda" class="btn btn-outline">Ver catálogo</a>
+<main id="contenido">
+<header class="phero"><div class="phero__grid">
+  <div class="phero__text">
+    <h1 class="phero__title display" data-en="Find your bike">Encuentra tu bici</h1>
+    <p class="lede" data-en="We do not push a bike on you: we ask how and where you ride, and we recommend what suits you. Then we adjust it to your position and keep it rolling.">No te empujamos una bici: te preguntamos cómo y dónde ruedas, y te recomendamos lo que te conviene. Después la ajustamos a tu posición y la mantenemos rodando.</p>
+    <div class="btn-row">
+      <a href="#" class="btn btn--lima" data-advisor="compra"><span data-en="Start the advisor">Empezar la asesoría</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a href="https://wa.me/593995430561?text=Hola%20Crank%21%20Quiero%20asesor%C3%ADa%20para%20elegir%20mi%20bici." target="_blank" rel="noopener" class="btn btn--line" data-en="Talk to a person">Hablar con una persona</a>
     </div>
+    <ul class="phero__facts label"><li data-en="Official Pinarello and Cube dealer">Distribución oficial Pinarello y Cube</li><li data-en="Brand warranty">Garantía de marca</li></ul>
   </div>
-</header>
+  <div class="phero__media"><img src="img/tienda-interior.jpg" srcset="img/sm/tienda-interior.jpg 640w, img/tienda-interior.jpg 720w" sizes="(max-width: 860px) 100vw, 42vw" alt="Bicicleta en exhibición dentro de la tienda Crank" width="720" height="1280" fetchpriority="high" decoding="async"></div>
+</div></header>
 
-<!-- DISCIPLINAS -->
-<section id="disciplinas">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-eyebrow">Disciplinas</div>
-      <h2 class="section-title">Elige tu mundo.</h2>
-      <p class="section-desc">Te ayudamos a encontrar la bici perfecta para tu estilo de rodar.</p>
-    </div>
-    <div class="disciplines-grid">
-      <div class="discipline reveal">
-        <div class="discipline-img"><img src="img/white-bike-mountain.jpg" alt="Ciclismo de ruta" loading="lazy"/></div>
-        <div class="discipline-body">
-          <div class="discipline-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
-          <h3>Ruta</h3>
-          <p>Velocidad pura sobre asfalto. Cuadros aerodinámicos, componentes de carbono y la geometría perfecta para subir cualquier puerto.</p>
-          <ul class="discipline-features">
-            <li>Cuadros de carbono y aluminio</li>
-            <li>Grupos electrónicos y mecánicos</li>
-            <li>Ruedas tubeless ready</li>
-          </ul>
-          <a href="bicis.html?estilo=ruta#tienda" class="brand-link">Ver bicis de ruta →</a>
-        </div>
-      </div>
-      <div class="discipline reveal">
-        <div class="discipline-img"><img src="img/mtb-detail.jpg" alt="Mountain bike" loading="lazy"/></div>
-        <div class="discipline-body">
-          <div class="discipline-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18l4-8 6 4 4-6 6 10"/><circle cx="6" cy="10" r="2"/><circle cx="18" cy="14" r="2"/></svg></div>
-          <h3>MTB</h3>
-          <p>Para los que buscan adrenalina en cada sendero. Suspensión full o hardtail, listas para los Andes ecuatorianos.</p>
-          <ul class="discipline-features">
-            <li>Suspensión RockShox y Fox</li>
-            <li>Frenos hidráulicos de disco</li>
-            <li>Cuadros 29" y 27.5"</li>
-          </ul>
-          <a href="bicis.html?estilo=mtb#tienda" class="brand-link">Ver MTB →</a>
-        </div>
-      </div>
-      <div class="discipline reveal">
-        <div class="discipline-img"><img src="img/mountain-path.jpg" alt="Bici gravel" loading="lazy"/></div>
-        <div class="discipline-body">
-          <div class="discipline-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l4 4M21 6l-4 4M3 18l4-4M21 18l-4-4"/><circle cx="12" cy="12" r="3"/></svg></div>
-          <h3>Gravel</h3>
-          <p>Lo mejor de dos mundos: aventura sin límites. La bici ideal para escapar a las trochas y descubrir Ecuador sin ataduras.</p>
-          <ul class="discipline-features">
-            <li>Geometría versátil y cómoda</li>
-            <li>Llantas all-road 700x40-50c</li>
-            <li>Bikepacking ready</li>
-          </ul>
-          <a href="bicis.html?estilo=gravel#tienda" class="brand-link">Ver gravel →</a>
-        </div>
-      </div>
-    </div>
+<section class="sec" id="proceso" aria-labelledby="proc-t"><div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="proc-t" data-en="How we help you choose.">Cómo te ayudamos a elegir.</h2></div>
+  <ol class="steps">
+    <li><h3 class="h3" data-en="We listen">Te escuchamos</h3><p data-en="Your terrain, your level, your budget and what you want to achieve. No jargon, no pressure.">Tu terreno, tu nivel, tu presupuesto y lo que quieres lograr. Sin tecnicismos y sin presión.</p></li>
+    <li><h3 class="h3" data-en="You try it and we fit it">La pruebas y la ajustamos</h3><p data-en="You try the bike and we adjust your position so it is comfortable and efficient from day one.">Pruebas la bici y ajustamos tu posición para que sea cómoda y eficiente desde el primer día.</p></li>
+    <li><h3 class="h3" data-en="We keep riding with you">Seguimos contigo</h3><p data-en="It leaves the workshop ready, with its service history, and you join the Crank rides.">Sale del taller lista, con su historial de mantenimiento, y te sumas a las rodadas Crank.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec sec--sand" aria-labelledby="ter-t"><div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="ter-t" data-en="Where do you like to ride?">¿Dónde te gusta rodar?</h2>
+  <p data-en="Choose your terrain and the advisor starts from there.">Elige tu terreno y la asesoría empieza desde ahí.</p></div>
+  <div class="disc">
+    <article><div class="disc__img"><img src="img/pinarello-frontal.jpg" srcset="img/sm/pinarello-frontal.jpg 640w, img/pinarello-frontal.jpg 753w" sizes="(max-width: 860px) 120px, 30vw" alt="Bicicleta de ruta Pinarello" width="753" height="1100" loading="lazy" decoding="async"></div><h3 class="h3" data-en="Road">Ruta</h3><p data-en="Speed on tarmac and the gearing to climb any pass around Cuenca.">Velocidad sobre asfalto y el desarrollo para subir cualquier puerto alrededor de Cuenca.</p><a class="tlink" href="#" data-advisor="compra" data-estilo="Ruta"><span data-en="I ride road">Ruedo ruta</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></article>
+    <article><div class="disc__img"><img src="img/mtb-rocas.jpg" srcset="img/sm/mtb-rocas.jpg 640w, img/mtb-rocas.jpg 1350w" sizes="(max-width: 860px) 120px, 30vw" alt="Ciclista de MTB en un sendero de rocas" width="1350" height="1800" loading="lazy" decoding="async"></div><h3 class="h3">MTB</h3><p data-en="Full suspension or hardtail, ready for Andean trails.">Doble suspensión o hardtail, listas para los senderos de los Andes.</p><a class="tlink" href="#" data-advisor="compra" data-estilo="MTB"><span data-en="I ride MTB">Ruedo MTB</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></article>
+    <article><div class="disc__img"><img src="img/gravel-puente.jpg" srcset="img/sm/gravel-puente.jpg 640w, img/gravel-puente.jpg 1200w" sizes="(max-width: 860px) 120px, 30vw" alt="Ciclista de gravel cruzando un puente" width="1200" height="1800" loading="lazy" decoding="async"></div><h3 class="h3">Gravel</h3><p data-en="Tarmac, dirt and whatever comes next. Ready for bikepacking.">Asfalto, trocha y lo que venga después. Lista para bikepacking.</p><a class="tlink" href="#" data-advisor="compra" data-estilo="Gravel"><span data-en="I ride gravel">Ruedo gravel</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></article>
   </div>
-</section>
+</div></section>
 
-<!-- TIENDA -->
-<section class="bg-soft-section" id="tienda">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-eyebrow">Tienda</div>
-      <h2 class="section-title">Bicis, partes y accesorios.</h2>
-      <p class="section-desc">Catálogo curado con las mejores marcas del mercado. Envíos a todo el Ecuador.</p>
-    </div>
-    <div class="shop-filters">
-      <button class="filter-btn active" data-filter="todo">Todo</button>
-      <button class="filter-btn" data-filter="ruta">Ruta</button>
-      <button class="filter-btn" data-filter="mtb">MTB</button>
-      <button class="filter-btn" data-filter="gravel">Gravel</button>
-      <button class="filter-btn" data-filter="accesorios">Accesorios</button>
-      <button class="filter-btn" data-filter="cafe">Café</button>
-    </div>
-    <div class="products-grid" id="productsGrid"></div>
+<section class="sec" id="indumentaria" aria-labelledby="ind-t"><div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="ind-t" data-en="Apparel.">Indumentaria.</h2>
+  <p data-en="Crank kit, the edition of each ride and Universal Colours technical apparel. Ask in the shop for sizes and what is in stock.">Indumentaria Crank, la edición de cada rodada y la ropa técnica de Universal Colours. Pregunta en tienda por tallas y lo que hay disponible.</p></div>
+  <div class="trio">
+    <figure><img src="img/camiseta-pucara.jpg" srcset="img/sm/camiseta-pucara.jpg 640w, img/camiseta-pucara.jpg 980w" sizes="(max-width: 640px) 50vw, 33vw" alt="Camiseta del Epic Ride Pucará" width="980" height="1054" loading="lazy" decoding="async"></figure>
+    <figure><img src="img/kit-universal-colours.jpg" srcset="img/sm/kit-universal-colours.jpg 640w, img/kit-universal-colours.jpg 1350w" sizes="(max-width: 640px) 50vw, 33vw" alt="Ciclista con kit Universal Colours" width="1350" height="1800" loading="lazy" decoding="async"></figure>
+    <figure><img src="img/indumentaria-caramanola-medias.jpg" srcset="img/sm/indumentaria-caramanola-medias.jpg 640w, img/indumentaria-caramanola-medias.jpg 1092w" sizes="(max-width: 640px) 50vw, 33vw" alt="Caramañola y medias Crank" width="1092" height="1092" loading="lazy" decoding="async"></figure>
   </div>
-</section>
+  <div class="btn-row mt"><a class="btn btn--ink" href="https://wa.me/593995430561?text=Hola%20Crank%21%20Quiero%20ver%20la%20indumentaria%20disponible." target="_blank" rel="noopener" data-en="Ask what is in stock">Preguntar qué hay disponible</a></div>
+</div></section>
 
-<!-- PROCESO DE COMPRA -->
-<section id="proceso">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-eyebrow">Cómo funciona</div>
-      <h2 class="section-title">Tu bici en 3 pasos.</h2>
-    </div>
-    <div class="process-grid">
-      <div class="process-step reveal"><div class="step-num">01</div><h4>Asesoría</h4><p>Cuéntanos tu estilo, nivel y presupuesto. Te recomendamos la bici ideal, sin presión.</p></div>
-      <div class="process-step reveal"><div class="step-num">02</div><h4>Bike fit / prueba</h4><p>Pruebas la bici y ajustamos tu posición para que sea cómoda y eficiente desde el día uno.</p></div>
-      <div class="process-step reveal"><div class="step-num">03</div><h4>A rodar</h4><p>Te la entregamos lista y te sumamos a la comunidad de rides Crank.</p></div>
-    </div>
+<section class="sec sec--tight pt0" id="marcas" aria-labelledby="mar-t"><div class="wrap">
+  <h2 class="h3 mb" id="mar-t" data-en="Brands we work with">Marcas con las que trabajamos</h2>
+  <div class="brandline">
+    <div><span class="brandline__name">Pinarello</span><span class="brandline__meta" data-en="Italy. Bikes.">Italia. Bicicletas.</span></div>
+    <div><span class="brandline__name">Cube</span><span class="brandline__meta" data-en="Germany. Bikes.">Alemania. Bicicletas.</span></div>
+    <a href="https://www.universalcolours.com/" target="_blank" rel="noopener"><span class="brandline__name">Universal Colours</span><span class="brandline__meta" data-en="United Kingdom. Technical apparel.">Reino Unido. Indumentaria técnica.</span></a>
+    <a href="https://www.oneupcomponents.com/" target="_blank" rel="noopener"><span class="brandline__name">OneUp Components</span><span class="brandline__meta" data-en="Canada. MTB components.">Canadá. Componentes MTB.</span></a>
   </div>
-</section>
+</div></section>
 
-<!-- FRANJA CTA -->
-<div class="cta-band">
-  <div class="container">
-    <h2>¿No sabes cuál elegir?</h2>
-    <p>El asesor Crank te recomienda en menos de un minuto y arma tu mensaje de WhatsApp.</p>
-    <a href="#" class="btn" data-advisor="compra">Encuentra tu bici</a>
-  </div>
-</div>
-
+<section class="sec--lima band" aria-labelledby="cta-t"><div class="wrap band__in">
+  <div><h2 class="display band__title" id="cta-t" data-en="Not sure which one?">¿No sabes cuál elegir?</h2><p data-en="Answer a few quick questions and we get back to you with a recommendation.">Responde unas preguntas rápidas y te respondemos con una recomendación.</p></div>
+  <a href="#" class="btn btn--ink" data-advisor="compra"><span data-en="Start the advisor">Empezar la asesoría</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+</div></section>
+</main>
 <div id="site-footer"></div>
-
 <script src="site.js" defer></script>
 </body>
 </html>
