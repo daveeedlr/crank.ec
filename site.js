@@ -15,7 +15,7 @@ const CRANK = {
   email: 'crankecuador@gmail.com',
   ciudad: 'Cuenca, Ecuador',
   direccion: 'Calle Guayas y Calle Morona',
-  mapsUrl: '',                         // PENDIENTE: enlace de Google Maps
+  mapsUrl: 'https://maps.app.goo.gl/azrKUX6zEkMQvYqo6',
   // Horario por día (0 = domingo ... 6 = sábado). null = cerrado.
   horario: { 0: null, 1: ['10:00', '19:30'], 2: ['10:00', '19:30'], 3: ['10:00', '19:30'], 4: ['10:00', '19:30'], 5: ['10:00', '19:30'], 6: ['11:00', '15:00'] },
   // Para mostrar conteos de votos e inscritos en vivo hace falta un servicio pequeño (hoja de Google o similar).
@@ -290,6 +290,7 @@ function renderChrome() {
             <li><a href="bicis.html">${T('Tu bici', 'Your bike')}</a></li>
             <li><a href="cafe.html">${T('Café y comunidad', 'Coffee and community')}</a></li>
             <li><a href="contacto.html">${T('Horarios y contacto', 'Hours and contact')}</a></li>
+            ${CRANK.mapsUrl ? `<li><a href="${esc(CRANK.mapsUrl)}" target="_blank" rel="noopener">${T('Cómo llegar: Google Maps', 'Directions: Google Maps')}</a></li>` : ''}
           </ul>
         </div>
         <div>
