@@ -17,7 +17,7 @@ const CRANK = {
   direccion: '',                       // PENDIENTE: calle y número
   mapsUrl: '',                         // PENDIENTE: enlace de Google Maps
   // Horario por día (0 = domingo ... 6 = sábado). null = cerrado.
-  horario: { 0: null, 1: ['09:00', '19:00'], 2: ['09:00', '19:00'], 3: ['09:00', '19:00'], 4: ['09:00', '19:00'], 5: ['09:00', '19:00'], 6: ['09:00', '17:00'] },
+  horario: { 0: null, 1: ['10:00', '19:30'], 2: ['10:00', '19:30'], 3: ['10:00', '19:30'], 4: ['10:00', '19:30'], 5: ['10:00', '19:30'], 6: ['11:00', '15:00'] },
   // Para mostrar conteos de votos e inscritos en vivo hace falta un servicio pequeño (hoja de Google o similar).
   // Mientras esté vacío, votos e inscripciones llegan a Crank por WhatsApp.
   votesEndpoint: ''
