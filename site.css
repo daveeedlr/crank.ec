@@ -281,7 +281,7 @@ input, select, textarea { font: inherit; color: inherit; }
   .hero__slide { background-position: center; }
   .hero__in { grid-template-columns: 1fr; }
   .hero__side { width: auto; }
-  .hero__pitch { display: none; }
+  .hero__pitch { font-size: .9375rem; line-height: 1.4; }
   .hero__scroll { display: none; }
   .hero__dots { max-width: none; }
 }
@@ -317,7 +317,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .hours li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .hours li.is-today { font-weight: 700; }
 .hours li.is-closed span:last-child { color: var(--ink-3); }
-@media (max-width: 900px) { .intro__grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .intro__grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Los cuatro pilares */
 .pillars__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); align-items: stretch; }
@@ -911,3 +911,5 @@ dialog.dlg--wide { width: min(980px, calc(100vw - 32px)); }
 .cal__tba button { width: 100%; display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 6px; background: var(--forest); color: var(--beige); }
 .cal__tba strong { font-family: var(--font-display); font-stretch: 108%; font-weight: 700; } .cal__tba .label { color: var(--lima); font-size: .75rem; }
 .cal__tba button:hover { background: var(--forest-light); }
+.now__addr { font-family: var(--font-display); font-stretch: 105%; font-weight: 600; }
+.now .status { white-space: normal; align-items: baseline; }

@@ -12,9 +12,9 @@ const CRANK = {
   whatsappTaller: '593979001452',      // taller: el mismo número del enlace «Agenda tu servicio» de la app del taller
   whatsappTallerPretty: '+593 97 900 1452',
   instagram: 'crank.ec',
-  email: 'hola@crank.ec',
+  email: 'crankecuador@gmail.com',
   ciudad: 'Cuenca, Ecuador',
-  direccion: '',                       // PENDIENTE: calle y número
+  direccion: 'Calle Guayas y Calle Morona',
   mapsUrl: '',                         // PENDIENTE: enlace de Google Maps
   // Horario por día (0 = domingo ... 6 = sábado). null = cerrado.
   horario: { 0: null, 1: ['10:00', '19:30'], 2: ['10:00', '19:30'], 3: ['10:00', '19:30'], 4: ['10:00', '19:30'], 5: ['10:00', '19:30'], 6: ['11:00', '15:00'] },
@@ -269,7 +269,7 @@ function renderChrome() {
     <div class="wrap">
       <div class="foot__grid">
         <div>
-          <p class="foot__lead">${T('Te ayudamos a encontrar tu bici, la cuidamos y te llevamos a rodar. El café va por la casa.', 'We help you find your bike, look after it and take you riding. Coffee is on the house.')}</p>
+          <p class="foot__lead">${T('Asesoría para elegir tu bici, un taller que la deja a punto y una comunidad que rueda todo el año.', 'Advice to choose your bike, a workshop that keeps it running right and a community that rides all year.')}</p>
           <div class="foot__social">
             <a class="btn btn--line btn--sm" href="https://instagram.com/${CRANK.instagram}" target="_blank" rel="noopener">Instagram @${CRANK.instagram}</a>
           </div>
