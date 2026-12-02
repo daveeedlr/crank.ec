@@ -201,8 +201,17 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 .nav__burger { display: none; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid currentColor; place-items: center; }
 .nav__burger svg { width: 18px; height: 18px; }
-@media (max-width: 1340px) { .nav .status { display: none; } }
-@media (max-width: 1060px) {
+.nav__links a { white-space: nowrap; }
+.nav__cart[hidden] { display: none; }
+@media (max-width: 1360px) { .nav .status { display: none; } }
+/* Con productos en el carrito el botón ocupa sitio: el estado y los enlaces se recogen antes. */
+@media (max-width: 1490px) { .nav.has-cart .status { display: none; } }
+@media (max-width: 1230px) {
+  .nav.has-cart .nav__links, .nav.has-cart .nav__cta { display: none; }
+  .nav.has-cart .nav__burger { display: grid; }
+  .nav.has-cart .nav__side { gap: 10px; }
+}
+@media (max-width: 1100px) {
   :root { --nav-h: 64px; }
   .nav__links { display: none; }
   .nav__burger { display: grid; }
@@ -230,6 +239,7 @@ input, select, textarea { font: inherit; color: inherit; }
   font-family: var(--font-display); font-stretch: 125%; font-weight: 800; text-transform: uppercase;
   font-size: clamp(2rem, 10.5vw, 3.25rem); line-height: 1; letter-spacing: -.01em;
 }
+.menu__links a[href="marketplace.html"] { font-size: clamp(1.75rem, 8.6vw, 3.25rem); } /* la palabra más larga del menú: cabe en una línea en el celular */
 .menu__links a[aria-current="page"] { color: var(--lima); }
 .menu__foot { display: grid; gap: 14px; flex: none; }
 .menu__foot .status { color: var(--ink-2); }
@@ -514,6 +524,9 @@ input, select, textarea { font: inherit; color: inherit; }
 .poster__date { color: var(--accent-ink); }
 .poster__name { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: 1.25rem; line-height: 1.1; margin-top: 2px; }
 .poster__note { color: var(--ink-2); font-size: .9375rem; }
+/* Botón de fotos al pie de cada cartel, alineado entre tarjetas */
+.poster--photos { grid-template-rows: auto auto 1fr auto; }
+.poster__photos { padding-top: 4px; }
 
 /* Crank Pass */
 .pass { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 96px); align-items: center; }
@@ -672,6 +685,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .drawer__foot { padding: 20px 24px 24px; border-top: 1px solid var(--rule); display: grid; gap: 12px; background: var(--paper); }
 .drawer__total { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-display); font-weight: 800; font-stretch: 110%; font-size: 1.375rem; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
 .drawer__note { color: var(--ink-3); font-size: .8125rem; }
+.drawer__foot[hidden], .drawer__foot [hidden] { display: none; }
 
 dialog.dlg {
   border: 0; padding: 0; background: var(--beige); color: var(--forest); border-radius: 12px;
@@ -763,7 +777,7 @@ dialog.dlg--wide { width: min(980px, calc(100vw - 32px)); }
 .lang button { min-width: 34px; height: 30px; border-radius: 999px; font-family: var(--font-display); font-weight: 700; font-size: .75rem; }
 .nav:not(.is-over) .lang button[aria-pressed="true"] { background: var(--forest); color: var(--beige); }
 .nav.is-over .lang button[aria-pressed="true"] { background: var(--beige); color: var(--forest); }
-@media (max-width: 1060px) { .nav__cta { display: none; } }
+@media (max-width: 1100px) { .nav__cta { display: none; } }
 .note { background: var(--sand); border-radius: var(--radius); padding: 12px 14px; font-size: .9375rem; }
 .xbtn--sm { width: 32px; height: 32px; } .xbtn--sm svg { width: 12px; height: 12px; }
 

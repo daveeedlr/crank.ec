@@ -20,7 +20,10 @@ const CRANK = {
   horario: { 0: null, 1: ['10:00', '19:30'], 2: ['10:00', '19:30'], 3: ['10:00', '19:30'], 4: ['10:00', '19:30'], 5: ['10:00', '19:30'], 6: ['11:00', '15:00'] },
   // Para mostrar conteos de votos e inscritos en vivo hace falta un servicio pequeño (hoja de Google o similar).
   // Mientras esté vacío, votos e inscripciones llegan a Crank por WhatsApp.
-  votesEndpoint: ''
+  votesEndpoint: '',
+  // Datos para pagar por transferencia en el carrito. Mientras esté vacío, Crank los envía por WhatsApp.
+  // Ejemplo: { banco: 'Banco Pichincha', tipo: 'Cuenta corriente', numero: '...', ruc: '...', beneficiario: 'Crank EC' }
+  bank: null
 };
 
 /* ====================== 2. DATOS ======================================== */
@@ -61,7 +64,10 @@ const ROUTES = [
 /* CALENDARIO DE RODADAS. Para publicar una rodada, agrega una línea.
    month = 'AAAA-MM' (obligatorio). date = 'AAAA-MM-DD' y time = 'HH:MM' solo cuando la fecha ya está confirmada.
    Sin date, la rodada aparece en su mes como «Fecha por anunciar» y la gente puede pedir que le avisen.
-   route = id de ROUTES (opcional). type: 'ride' | 'female' | 'gravel' | 'evento'. */
+   route = id de ROUTES (opcional). type: 'ride' | 'female' | 'gravel' | 'evento'.
+   form = enlace del formulario de Google para inscribirse (opcional). Si está, el botón de inscripción abre el formulario.
+   img = foto o cartel de la rodada en /img (opcional). Sin img se usa la foto de la ruta.
+   La rodada más próxima aparece sola en «Próxima rodada», encima de «Ya rodamos». */
 const RODADAS = [
   { id: 'last-dance-2026', month: '2026-12', title: 'The Last Dance', type: 'ride', route: 'puertos',
     es: 'El cierre del año. Reto autoabastecido de tres puertos.', en: 'Our end-of-year ride. A self-supported three-climb challenge.' },
@@ -73,6 +79,17 @@ const RODADAS = [
     es: 'La ruta del tren hasta Ingapirca, con abasto, asistencia mecánica, almuerzo y transporte de regreso.', en: 'The railway route to Ingapirca, with feed stops, mechanical support, lunch and transport back.' },
   { id: 'epic-ride-pucara-2027', month: '2027-10', title: 'Epic Ride Pucará', type: 'ride', route: 'pucara',
     es: 'El paseo de aniversario de Crank a la Sucursal del Cielo, con carros de apoyo.', en: 'Crank\'s anniversary ride to the Sucursal del Cielo, with support cars.' },
+];
+
+/* FOTOS DE LAS RODADAS. Una carpeta privada de Google Drive por rodada.
+   La gente pide acceso desde «Ya rodamos» con nombre, número y correo (llega a Crank por WhatsApp).
+   Para aprobar: en Drive, compartir la carpeta con ese correo como Lector. Google le envía el enlace.
+   drive = enlace de la carpeta (opcional). Si está, aparece «Ya tengo acceso: abrir la carpeta»; Drive solo la abre a quien fue aprobado. */
+const GALLERIES = [
+  { id: 'epic-ride-pucara-2026', name: 'Epic Ride Pucará 2026', drive: '' },
+  { id: 'ingapirca-2026', name: 'Ingapirca MTB & Gravel 2026', drive: '' },
+  { id: 'first-long-ride-2026', name: 'First Long Ride 2026', drive: '' },
+  { id: 'last-dance-2025', name: 'The Last Dance 2025', drive: '' },
 ];
 
 /* VOTACIÓN: rodadas que la comunidad puede pedir. */
@@ -87,15 +104,52 @@ const VOTE_OPTIONS = [
   { id: 'v-girls', name: 'Otro Girls Ride', es: 'Más salidas solo de mujeres.', en: 'More women-only rides.' },
 ];
 
-/* SERVICIOS DEL TALLER. price: null = se cotiza. */
+/* MARKETPLACE. Una línea por producto. img = nombre del archivo en /img (sin extensión).
+   cat = clave de MARKET_CATS. price: número en dólares, o null = «Consultar» (Crank confirma precio y disponibilidad por WhatsApp).
+   Cuando todos los productos del carrito tienen precio, aparece el total y el pago por transferencia. */
+const PRODUCTS = [
+  { id: 'pinarello-ruta', name: 'Pinarello de ruta', en: 'Pinarello road bikes', brand: 'Pinarello', cat: 'bicis', price: null, img: 'pinarello-perfil',
+    tag: 'Distribuidor oficial', tagEn: 'Official dealer', attrs: ['Ruta', 'Carbono', 'Italia'], attrsEn: ['Road', 'Carbon', 'Italy'],
+    ideal: 'rodar rápido y subir los puertos de Cuenca', idealEn: 'riding fast and climbing the passes around Cuenca' },
+  { id: 'cube-mtb', name: 'Cube MTB', en: 'Cube MTB', brand: 'Cube', cat: 'bicis', price: null, img: 'mtb-rocas',
+    tag: 'Distribuidor oficial', tagEn: 'Official dealer', attrs: ['Hardtail', 'Doble suspensión'], attrsEn: ['Hardtail', 'Full suspension'],
+    ideal: 'los senderos de los Andes', idealEn: 'Andean trails' },
+  { id: 'cube-gravel', name: 'Cube gravel', en: 'Cube gravel', brand: 'Cube', cat: 'bicis', price: null, img: 'gravel-puente',
+    tag: 'Distribuidor oficial', tagEn: 'Official dealer', attrs: ['Gravel', 'Bikepacking'], attrsEn: ['Gravel', 'Bikepacking'],
+    ideal: 'asfalto, trocha y viajes largos', idealEn: 'tarmac, dirt roads and long trips' },
+  { id: 'universal-colours', name: 'Indumentaria Universal Colours', en: 'Universal Colours apparel', brand: 'Universal Colours', cat: 'indumentaria', price: null, img: 'kit-universal-colours',
+    attrs: ['Técnica', 'Reino Unido'], attrsEn: ['Technical', 'United Kingdom'],
+    ideal: 'salidas largas y clima cambiante', idealEn: 'long rides and changing weather' },
+  { id: 'chalecos-crank', name: 'Chalecos Crank', en: 'Crank vests', brand: 'Crank', cat: 'indumentaria', price: null, img: 'indumentaria-chalecos',
+    tag: 'Crank', tagTone: 'lima', attrs: ['Chaleco', 'Edición Crank'], attrsEn: ['Vest', 'Crank edition'],
+    ideal: 'las mañanas frías de Cuenca', idealEn: 'cold Cuenca mornings' },
+  { id: 'camiseta-pucara', name: 'Camiseta Epic Ride Pucará', en: 'Epic Ride Pucará T-shirt', brand: 'Crank', cat: 'indumentaria', price: null, img: 'camiseta-pucara',
+    tag: 'Edición', tagEn: 'Edition', tagTone: 'lavanda', attrs: ['Camiseta', 'Edición del ride'], attrsEn: ['T-shirt', 'Ride edition'],
+    ideal: 'llevar puesto el paseo de aniversario', idealEn: 'wearing our anniversary ride' },
+  { id: 'caramanola-medias', name: 'Caramañola y medias Crank', en: 'Crank bottle and socks', brand: 'Crank', cat: 'accesorios', price: null, img: 'indumentaria-caramanola-medias',
+    attrs: ['Caramañola', 'Medias'], attrsEn: ['Bottle', 'Socks'],
+    ideal: 'completar tu kit', idealEn: 'completing your kit' },
+  { id: 'repuestos', name: 'Repuestos originales', en: 'Original spare parts', brand: 'Shimano, SRAM, Campagnolo', cat: 'accesorios', price: null, img: 'taller-herramientas',
+    attrs: ['Shimano', 'SRAM', 'Campagnolo'], attrsEn: ['Shimano', 'SRAM', 'Campagnolo'],
+    ideal: 'mantener tu bici como nueva. Si no lo tenemos, te ayudamos a conseguirlo', idealEn: 'keeping your bike like new. If we do not have it, we help you find it' },
+];
+const MARKET_CATS = [
+  { key: 'todo', es: 'Todo', en: 'All' },
+  { key: 'bicis', es: 'Bicis', en: 'Bikes' },
+  { key: 'indumentaria', es: 'Indumentaria', en: 'Apparel' },
+  { key: 'accesorios', es: 'Accesorios y repuestos', en: 'Accessories and parts' },
+];
+
+/* SERVICIOS DEL TALLER. price: null = se cotiza. note = aclaración del precio (se marca con *). */
 const SERVICES = [
-  { name: 'Mantenimiento básico', en: 'Basic service', price: 25, desc: 'Limpieza, lubricación y ajuste de cambios y frenos.', descEn: 'Clean, lube, and gear and brake adjustment.' },
-  { name: 'Mantenimiento completo', en: 'Full service', price: 80, desc: 'Desarme total, limpieza profunda, cambio de cables y revisión integral.', descEn: 'Full strip-down, deep clean, new cables and a complete check.' },
-  { name: 'Servicio de suspensión', en: 'Suspension service', price: 60, desc: 'Horquillas y shocks: cambio de aceite, retenes y calibración.', descEn: 'Forks and shocks: oil change, seals and setup.' },
-  { name: 'Bike fit', en: 'Bike fit', price: 120, desc: 'Ajuste profesional de tu posición. Más cómodo, más eficiente, sin lesiones.', descEn: 'Professional position fitting. More comfort, more efficiency, fewer injuries.' },
+  { name: 'Mantenimiento básico', en: 'Basic service', price: 15, desc: 'Lavado, lubricación y ajuste de cambios.', descEn: 'Wash, lube and gear adjustment.' },
+  { name: 'Mantenimiento completo o ABC', en: 'Full service (ABC)', price: 45, desc: 'Desarme total, limpieza profunda, cambio de cables y revisión integral.', descEn: 'Full strip-down, deep clean, new cables and a complete check.',
+    note: 'El precio no incluye repuestos.', noteEn: 'Price does not include parts.', short: 'sin repuestos', shortEn: 'parts not included' },
+  { name: 'Servicio de suspensión', en: 'Suspension service', price: 40, desc: 'Horquillas y shocks: cambio de aceite, retenes y calibración.', descEn: 'Forks and shocks: oil change, seals and setup.' },
   { name: 'Tubeless setup', en: 'Tubeless setup', price: 35, desc: 'Instalación profesional de sistema tubeless.', descEn: 'Professional tubeless installation.' },
-  { name: 'Armado de bici', en: 'Bike build', price: 100, desc: 'Armado profesional de cuadros nuevos.', descEn: 'Professional build of new frames.' },
-  { name: 'Servicio a domicilio', en: 'Home service', price: null, desc: 'Retiramos tu bici o vamos a donde estés. Se coordina por WhatsApp.', descEn: 'We collect your bike or come to you. Arranged over WhatsApp.' },
+  { name: 'Armado de bici', en: 'Bike build', price: 30, desc: 'Armado profesional de cuadros nuevos.', descEn: 'Professional build of new frames.' },
+  { name: 'Servicio a domicilio', en: 'Home service', price: 3, desc: 'Retiramos tu bici o vamos a donde estés. Se coordina por WhatsApp.', descEn: 'We collect your bike or come to you. Arranged over WhatsApp.' },
+  { name: 'Bike fit', en: 'Bike fit', price: 120, desc: 'Ajuste profesional de tu posición. Más cómodo, más eficiente, sin lesiones.', descEn: 'Professional position fitting. More comfort, more efficiency, fewer injuries.' },
 ];
 
 /* ETAPAS DEL TALLER: las mismas del tablero interno (Pendiente, Aprobación, En proceso, Listo, Entregado). */
@@ -118,12 +172,13 @@ const HERO_SLIDES = [
 const HERO_DELAY = 6000;
 
 const NAV_ITEMS = [
-  { page: 'eventos',  es: 'Rodadas',        en: 'Rides',          href: 'eventos.html' },
-  { page: 'viaje',    es: 'Arma tu viaje',  en: 'Plan your trip', href: 'viaje.html' },
-  { page: 'guia',     es: 'Guía de Cuenca', en: 'Cuenca guide',   href: 'guia.html' },
-  { page: 'taller',   es: 'Mecánica',       en: 'Workshop',       href: 'taller.html' },
-  { page: 'bicis',    es: 'Tu bici',        en: 'Your bike',      href: 'bicis.html' },
-  { page: 'cafe',     es: 'Café',           en: 'Coffee',         href: 'cafe.html' },
+  { page: 'taller',      es: 'Mecánica',       en: 'Workshop',       href: 'taller.html' },
+  { page: 'eventos',     es: 'Rodadas',        en: 'Rides',          href: 'eventos.html' },
+  { page: 'viaje',       es: 'Arma tu viaje',  en: 'Plan your trip', href: 'viaje.html' },
+  { page: 'guia',        es: 'Guía de Cuenca', en: 'Cuenca guide',   href: 'guia.html' },
+  { page: 'bicis',       es: 'Tu bici',        en: 'Your bike',      href: 'bicis.html' },
+  { page: 'cafe',        es: 'Café',           en: 'Coffee',         href: 'cafe.html' },
+  { page: 'marketplace', es: 'Marketplace',    en: 'Marketplace',    href: 'marketplace.html' },
 ];
 
 /* Idioma: español por defecto, inglés para quien nos visita. */
@@ -236,13 +291,14 @@ function renderChrome() {
   const menuOpen = !!$('#siteMenu.is-open');
   const head = $('#site-header');
   if (head) head.innerHTML = `
-  <header class="nav" id="siteNav">
+  <header class="nav${cartCount() ? ' has-cart' : ''}" id="siteNav">
     <div class="wrap nav__in">
       <a class="nav__logo" href="index.html" aria-label="${T('Crank, ir al inicio', 'Crank, go to home')}">${WORDMARK}</a>
       <nav class="nav__links" aria-label="${T('Principal', 'Main')}">${NAV_ITEMS.map(link).join('')}</nav>
       <div class="nav__side">
         <span class="label" data-status></span>
         ${langBtn}
+        <button class="nav__cart" type="button" data-open-cart aria-label="${T('Abrir carrito', 'Open cart')}"${cartCount() ? '' : ' hidden'}><span class="txt">${T('Carrito', 'Cart')}</span><span class="nav__count" data-cart-count>${cartCount()}</span></button>
         <a class="btn btn--sm nav__cta" href="contacto.html">${T('Contacto', 'Contact')}</a>
         <button class="nav__burger" type="button" data-open-menu aria-label="${T('Abrir menú', 'Open menu')}" aria-expanded="${menuOpen}" aria-controls="siteMenu">${I.menu}</button>
       </div>
@@ -289,6 +345,7 @@ function renderChrome() {
             <li><a href="taller.html">${T('Mecánica', 'Workshop')}</a></li>
             <li><a href="bicis.html">${T('Tu bici', 'Your bike')}</a></li>
             <li><a href="cafe.html">${T('Café y comunidad', 'Coffee and community')}</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
             <li><a href="contacto.html">${T('Horarios y contacto', 'Hours and contact')}</a></li>
             ${CRANK.mapsUrl ? `<li><a href="${esc(CRANK.mapsUrl)}" target="_blank" rel="noopener">${T('Cómo llegar: Google Maps', 'Directions: Google Maps')}</a></li>` : ''}
           </ul>
@@ -315,7 +372,21 @@ function injectGlobals() {
   document.body.insertAdjacentHTML('beforeend', `
   <dialog class="dlg" id="advisorDlg" aria-label="Asesor Crank"></dialog>
   <dialog class="dlg" id="signupDlg" aria-label="Inscripción"></dialog>
+  <dialog class="dlg" id="photosDlg" aria-label="Fotos"></dialog>
   <dialog class="dlg dlg--wide" id="routeDlg" aria-label="Ruta"></dialog>
+  <dialog class="dlg dlg--wide" id="quickDlg" aria-label="Producto"></dialog>
+  <dialog class="dlg" id="bankDlg" aria-labelledby="bankTitle"></dialog>
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer__head"><h2 id="cartTitle"></h2><button class="xbtn" type="button" data-close-cart>${I.x}</button></div>
+    <div class="drawer__items" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFooter" hidden>
+      <div class="drawer__total"><span id="cartTotalLabel">Total</span><span id="cartTotal">$0</span></div>
+      <button class="btn btn--lima btn--block" type="button" data-checkout="whatsapp"></button>
+      <button class="btn btn--line btn--block" type="button" data-checkout="bank" hidden></button>
+      <p class="drawer__note" id="cartNote"></p>
+    </div>
+  </aside>
   <dialog class="dlg" id="waDlg" aria-labelledby="waTitle">
     <div class="dlg__in">
       <div class="dlg__head"><h2 class="dlg__title" id="waTitle"></h2><button class="xbtn" type="button" data-close-dlg aria-label="Cerrar">${I.x}</button></div>
@@ -327,6 +398,13 @@ function injectGlobals() {
   <a class="wa" href="#" id="waFloat" target="_blank" rel="noopener">${I.wa}</a>`);
 }
 function renderGlobalsText() {
+  const ct = $('#cartTitle');
+  if (ct) {
+    ct.textContent = T('Tu carrito', 'Your cart');
+    $('[data-close-cart]').setAttribute('aria-label', T('Cerrar carrito', 'Close cart'));
+    $('[data-checkout="bank"]').textContent = T('Pagar por transferencia', 'Pay by bank transfer');
+    $('#cartNote').textContent = T('Te confirmamos precio, tallas y disponibilidad por WhatsApp. Retiras en tienda o coordinamos el envío.', 'We confirm price, sizes and availability on WhatsApp. Pick up in store or we arrange delivery.');
+  }
   const f = $('#waFloat');
   if (f) { f.href = wa(T('Hola Crank! Tengo una consulta.', 'Hi Crank! I have a question.')); f.setAttribute('aria-label', T('Escríbenos por WhatsApp', 'Message us on WhatsApp')); }
 }
@@ -367,7 +445,8 @@ const loadJSON = (k, def) => { try { const v = JSON.parse(store.get(k)); return 
 
 /* ====================== 6. TALLER: SERVICIOS, SEGUIMIENTO, FORMULARIOS === */
 function renderServices() {
-  const from = (s) => (s.price == null ? T('Se cotiza', 'On quote') : T('desde ', 'from ') + money(s.price));
+  const from = (s) => (s.price == null ? T('Se cotiza', 'On quote') : T('desde ', 'from ') + money(s.price) + (s.note ? '*' : ''));
+  const note = (s) => (s.note ? ' *' + T(s.note, s.noteEn) : '');
   $$('[data-services="compact"]').forEach((el) => {
     el.innerHTML = SERVICES.map((s) => `<li><span class="prices__name">${esc(T(s.name, s.en))}</span><span class="prices__price">${from(s)}</span></li>`).join('');
   });
@@ -375,14 +454,14 @@ function renderServices() {
     el.innerHTML = SERVICES.map((s) => `
       <li>
         <h3 class="svc__name">${esc(T(s.name, s.en))}</h3>
-        <p class="svc__desc">${esc(T(s.desc, s.descEn))}</p>
+        <p class="svc__desc">${esc(T(s.desc, s.descEn) + note(s))}</p>
         <p class="svc__price">${from(s)}</p>
         <a class="btn btn--line btn--sm" href="#" data-advisor="taller" data-servicio="${esc(s.name)}">${T('Agendar', 'Book')}</a>
       </li>`).join('');
   });
   $$('select[data-services-select]').forEach((el) => {
     const v = el.value;
-    el.innerHTML = `<option value="">${T('Selecciona un servicio', 'Choose a service')}</option>` + SERVICES.map((s) => `<option value="${esc(s.name)}">${esc(T(s.name, s.en))}${s.price == null ? '' : ' (' + from(s) + ')'}</option>`).join('') + `<option value="Otro">${T('Otro', 'Other')}</option>`;
+    el.innerHTML = `<option value="">${T('Selecciona un servicio', 'Choose a service')}</option>` + SERVICES.map((s) => `<option value="${esc(s.name)}">${esc(T(s.name, s.en))}${s.price == null ? '' : ' (' + T('desde ', 'from ') + money(s.price) + (s.short ? ', ' + esc(T(s.short, s.shortEn)) : '') + ')'}</option>`).join('') + `<option value="Otro">${T('Otro', 'Other')}</option>`;
     el.value = v;
   });
 }
@@ -575,6 +654,7 @@ function eventCard(ev, compact) {
     </div>
     <div class="ev__act">
       ${mine ? `<button class="btn btn--line btn--sm" type="button" data-signup-cancel="${ev.id}">${dated ? T('Salir de la lista', 'Leave the list') : T('Quitar aviso', 'Remove alert')}</button>`
+             : ev.form ? `<a class="btn btn--ink btn--sm" href="${esc(ev.form)}" target="_blank" rel="noopener">${T('Inscribirme', 'Sign up')}</a>`
              : `<button class="btn btn--ink btn--sm" type="button" data-signup="${ev.id}">${dated ? T('Apuntarme', 'Sign me up') : T('Avísenme', 'Notify me')}</button>`}
       ${compact ? '' : `${dated ? `<a class="tlink" href="${gcalLink(ev)}" target="_blank" rel="noopener">${T('Añadir a mi calendario', 'Add to my calendar')}</a>` : ''}${r ? `<button class="tlink" type="button" data-route-open="${r.id}">${T('Ver ruta', 'View route')}</button>` : ''}`}
     </div>
@@ -596,6 +676,33 @@ function renderRodadas() {
   if (chips) chips.innerHTML = [['todo', T('Todas', 'All')]].concat(Object.keys(TYPES).filter((k) => RODADAS.some((r) => r.type === k)).map((k) => [k, T(TYPES[k].es, TYPES[k].en)]))
     .map(([k, l]) => `<button class="chip" type="button" data-cal-type="${k}" aria-pressed="${k === calType}">${l}</button>`).join('');
   renderMonth();
+}
+/* PRÓXIMA RODADA: la más cercana del calendario, con foto, datos e inscripción. */
+function renderNextRide() {
+  $$('[data-next-ride]').forEach((el) => {
+    const ev = upcoming()[0];
+    if (!ev) { el.innerHTML = ''; return; }
+    const r = routeById(ev.route), img = ev.img || (r && r.img) || 'evento-salida';
+    const when = ev.date
+      ? `${cap(fmtDate(parseISO(ev.date), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}${ev.time ? ', ' + ev.time : ''}`
+      : `${cap(monthName(evMonth(ev)))}. ${T('Fecha por anunciar', 'Date to be announced')}`;
+    const flags = r ? routeFlags(r).filter((f) => !/cartel|poster|referencia|reference|autoabastecida|self-supported/i.test(f)) : [];
+    const cta = ev.form
+      ? `<a class="btn btn--lima" href="${esc(ev.form)}" target="_blank" rel="noopener">${T('Inscríbete', 'Sign up')} ${I.arrow}</a>`
+      : `<button class="btn btn--lima" type="button" data-signup="${ev.id}">${ev.date ? T('Apuntarme', 'Sign me up') : T('Avísenme', 'Notify me')} ${I.arrow}</button>`;
+    el.innerHTML = `
+    <section class="sec sec--sand" id="proxima" aria-labelledby="next-t"><div class="wrap split">
+      <div class="split__media">${pic(img, ev.title, '(max-width: 900px) 100vw, 40vw')}</div>
+      <div class="split__body">
+        <p class="label poster__date">${T('Próxima rodada', 'Next ride')}: ${when}</p>
+        <h2 class="h2" id="next-t">${esc(ev.title)}</h2>
+        <p class="lede">${esc(T(ev.es, ev.en))}</p>
+        ${r ? routeStats(r) + lvlMeter(routeLevel(r)) : ''}
+        ${flags.length ? `<p class="muted">${flags.map(esc).join('. ')}.</p>` : ''}
+        <div class="btn-row">${cta}${r ? `<button class="btn btn--line" type="button" data-route-open="${r.id}">${T('Ver la ruta', 'View the route')}</button>` : ''}</div>
+      </div>
+    </div></section>`;
+  });
 }
 function renderMonth() {
   const el = $('#calGrid'); if (!el) return;
@@ -856,6 +963,222 @@ function tripHandle(t) {
   tripSave(); renderTrip(); return true;
 }
 
+/* ====================== 8b. FOTOS DE LAS RODADAS ======================= */
+/* Cada rodada tiene su carpeta privada en Google Drive (GALLERIES, sección 2).
+   Aquí solo se pide acceso: nombre, número y correo llegan a Crank por WhatsApp y Crank comparte la carpeta con ese correo. */
+let PHOTO_REQ = {};
+try { PHOTO_REQ = JSON.parse(store.get('crank_photos') || '{}') || {}; } catch (e) { PHOTO_REQ = {}; }
+const galleryById = (id) => GALLERIES.find((g) => g.id === id);
+
+function openPhotos(id) {
+  const g = galleryById(id); if (!g) return;
+  let me = {}; try { me = JSON.parse(store.get('crank_me') || '{}') || {}; } catch (e) {}
+  const asked = PHOTO_REQ[id];
+  $('#photosDlg').innerHTML = `
+  <form class="dlg__in" data-photos-form="${g.id}">
+    <div class="dlg__head">
+      <div><p class="label muted">${T('Fotos de la rodada', 'Ride photos')}</p><h2 class="dlg__title">${esc(g.name)}</h2></div>
+      <button class="xbtn" type="button" data-close-dlg aria-label="${T('Cerrar', 'Close')}">${I.x}</button>
+    </div>
+    <p class="dlg__sub">${T('Las fotos están en una carpeta privada de Google Drive. Déjanos tus datos y, cuando aprobemos tu acceso, te llega la invitación al correo que pongas.', 'The photos are in a private Google Drive folder. Leave your details and once we approve your access, the invitation arrives at the email you give us.')}</p>
+    ${asked ? `<p class="note">${T(`Ya pediste acceso el ${asked.at}. Si no te llegó la invitación, revisa tu correo o escríbenos.`, `You already asked for access on ${asked.at}. If the invitation has not arrived, check your email or message us.`)}</p>` : ''}
+    <div class="adv__fields">
+      <div class="field"><label for="ph-nombre">${T('Nombre', 'Name')}</label><input id="ph-nombre" name="nombre" required autocomplete="name" value="${esc(me.nombre || '')}"></div>
+      <div class="field"><label for="ph-tel">${T('Número de WhatsApp', 'WhatsApp number')}</label><input id="ph-tel" name="telefono" type="tel" required autocomplete="tel" placeholder="+593 99 999 9999" value="${esc(me.telefono || '')}"></div>
+      <div class="field"><label for="ph-mail">${T('Correo', 'Email')} <i>(${T('mejor si es Gmail', 'Gmail works best')})</i></label><input id="ph-mail" name="correo" type="email" required autocomplete="email" placeholder="nombre@gmail.com" value="${esc(me.correo || '')}"></div>
+    </div>
+    <div class="adv__nav"><button class="btn btn--line" type="button" data-close-dlg>${T('Ahora no', 'Not now')}</button><button class="btn btn--lima" type="submit">${asked ? T('Pedir acceso otra vez', 'Ask again') : T('Pedir acceso', 'Ask for access')}</button></div>
+    ${g.drive ? `<a class="tlink" href="${esc(g.drive)}" target="_blank" rel="noopener">${T('Ya me aprobaron: abrir la carpeta', 'I am approved: open the folder')} ${I.arrow}</a>` : ''}
+    <p class="form__note">${T('Tu solicitud llega a Crank por WhatsApp. Solo ven las fotos las personas aprobadas.', 'Your request reaches Crank on WhatsApp. Only approved people can see the photos.')}</p>
+  </form>`;
+  openDlg('photosDlg');
+}
+function submitPhotos(form) {
+  const g = galleryById(form.dataset.photosForm), d = Object.fromEntries(new FormData(form)); if (!g) return;
+  let me = {}; try { me = JSON.parse(store.get('crank_me') || '{}') || {}; } catch (e) {}
+  store.set('crank_me', JSON.stringify(Object.assign(me, { nombre: d.nombre, telefono: d.telefono, correo: d.correo })));
+  PHOTO_REQ[g.id] = { at: todayISO() }; store.set('crank_photos', JSON.stringify(PHOTO_REQ));
+  closeDlg($('#photosDlg'));
+  openWA(`Hola Crank! Quiero acceso a las fotos de: ${g.name}.\n\nNombre: ${d.nombre}\nWhatsApp: ${d.telefono}\nCorreo: ${d.correo}`);
+}
+
+/* ====================== 9. MARKETPLACE Y CARRITO ======================== */
+/* Catálogo con filtros, detalle del producto, carrito y pedido por WhatsApp o transferencia.
+   Los datos viven en PRODUCTS y MARKET_CATS (sección 2). */
+let CART = {};
+try { CART = JSON.parse(store.get('crank_cart') || '{}') || {}; } catch (e) { CART = {}; }
+const saveCart = () => store.set('crank_cart', JSON.stringify(CART));
+const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
+const priceText = (p) => (p.price == null ? T('Consultar', 'Ask') : money(p.price));
+function cartLines() { return Object.entries(CART).map(([id, q]) => ({ p: findProduct(id), q })).filter((l) => l.p && l.q > 0); }
+const cartCount = () => cartLines().reduce((s, l) => s + l.q, 0);
+const cartPriced = (lines) => lines.length > 0 && lines.every((l) => l.p.price != null);
+
+function productCard(p) {
+  const name = T(p.name, p.en);
+  const tag = p.tag ? T(p.tag, p.tagEn) : '';
+  return `
+  <article class="pcard">
+    <button class="pcard__media" type="button" data-quick="${p.id}" aria-label="${esc(T('Ver detalle de ', 'See details of ') + name)}">
+      ${pic(p.img, name, '(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw')}
+      ${tag ? `<span class="pcard__tag label${p.tagTone ? ' is-' + p.tagTone : ''}">${esc(tag)}</span>` : ''}
+      <span class="pcard__view label">${T('Ver detalle', 'See details')}</span>
+    </button>
+    <div>
+      <p class="pcard__brand label">${esc(p.brand)}</p>
+      <h3 class="pcard__name">${esc(name)}</h3>
+      <ul class="pcard__attrs label">${(LANG === 'en' && p.attrsEn ? p.attrsEn : p.attrs || []).map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+    </div>
+    <div class="pcard__foot">
+      <span class="pcard__price">${priceText(p)}</span>
+      <button class="pcard__add" type="button" data-add="${p.id}" aria-label="${esc(T('Añadir al carrito: ', 'Add to cart: ') + name)}">${I.plus} ${T('Añadir', 'Add')}</button>
+    </div>
+  </article>`;
+}
+
+let _mkFilter = 'todo';
+function renderMarket(filter) {
+  if (filter) _mkFilter = filter;
+  const grid = $('#productsGrid');
+  if (grid) {
+    const list = _mkFilter === 'todo' ? PRODUCTS : PRODUCTS.filter((p) => p.cat === _mkFilter);
+    grid.innerHTML = list.map(productCard).join('');
+  }
+  const chips = $('#shopFilters');
+  if (chips) {
+    chips.setAttribute('aria-label', T('Filtrar el catálogo', 'Filter the catalogue'));
+    chips.innerHTML = MARKET_CATS.map((c) => {
+      const n = c.key === 'todo' ? PRODUCTS.length : PRODUCTS.filter((p) => p.cat === c.key).length;
+      return n ? `<button class="chip" type="button" data-mk-filter="${c.key}" aria-pressed="${c.key === _mkFilter}">${T(c.es, c.en)}<sup>${n}</sup></button>` : '';
+    }).join('');
+  }
+  updateCart();
+}
+
+function openQuick(id) {
+  const p = findProduct(id); if (!p) return;
+  const name = T(p.name, p.en);
+  const attrs = LANG === 'en' && p.attrsEn ? p.attrsEn : p.attrs || [];
+  const ask = p.price == null
+    ? T(`Hola Crank! Quiero precio y disponibilidad de: ${p.name}.`, `Hi Crank! I would like the price and availability of: ${p.en || p.name}.`)
+    : T(`Hola Crank! Quiero más información sobre: ${p.name} (${money(p.price)}).`, `Hi Crank! I would like more information about: ${p.en || p.name} (${money(p.price)}).`);
+  const d = $('#quickDlg');
+  d.innerHTML = `
+  <div class="qv">
+    <div class="qv__media">${pic(p.img, name, '(max-width: 720px) 100vw, 480px')}</div>
+    <div class="qv__body">
+      <button class="xbtn qv__close" type="button" data-close-dlg aria-label="${T('Cerrar', 'Close')}">${I.x}</button>
+      <div><p class="qv__brand label">${esc(p.brand)}</p><h2 class="dlg__title">${esc(name)}</h2></div>
+      <p class="qv__price">${p.price == null ? T('Precio a consultar', 'Price on request') : money(p.price)}</p>
+      <dl class="qv__spec">
+        ${attrs.length ? `<div><dt>${T('Características', 'Features')}</dt><dd>${attrs.map(esc).join(', ')}</dd></div>` : ''}
+        ${p.ideal ? `<div><dt>${T('Ideal para', 'Ideal for')}</dt><dd>${esc(T(p.ideal, p.idealEn))}</dd></div>` : ''}
+        <div><dt>${T('Entrega', 'Delivery')}</dt><dd>${T('Retiro en tienda en Cuenca. Si necesitas envío, lo coordinamos por WhatsApp.', 'Pick up in store in Cuenca. If you need it shipped, we arrange it on WhatsApp.')}</dd></div>
+      </dl>
+      <div class="btn-row">
+        <button class="btn btn--lima" type="button" data-add="${p.id}">${T('Añadir al carrito', 'Add to cart')}</button>
+        <a class="btn btn--line" href="${wa(ask)}" target="_blank" rel="noopener">${T('Preguntar por WhatsApp', 'Ask on WhatsApp')}</a>
+      </div>
+    </div>
+  </div>`;
+  openDlg('quickDlg');
+}
+
+function addToCart(id) { if (!findProduct(id)) return; CART[id] = (CART[id] || 0) + 1; saveCart(); updateCart(); showToast(T('Añadido al carrito', 'Added to cart')); }
+function changeQty(id, delta) { CART[id] = (CART[id] || 0) + delta; if (CART[id] <= 0) delete CART[id]; saveCart(); updateCart(); }
+
+function updateCart() {
+  const lines = cartLines();
+  const count = lines.reduce((s, l) => s + l.q, 0);
+  const priced = cartPriced(lines);
+  const total = lines.reduce((s, l) => s + (l.p.price || 0) * l.q, 0);
+  $$('[data-cart-count]').forEach((c) => { c.textContent = count; });
+  const nb = $('.nav__cart'); if (nb) nb.hidden = count === 0;
+  const nav = $('#siteNav'); if (nav) nav.classList.toggle('has-cart', count > 0);
+  const t = $('#cartTotal'); if (t) t.textContent = priced ? money(total) : T('Por cotizar', 'To be quoted');
+  const f = $('#cartFooter'); if (f) f.hidden = count === 0;
+  const wb = $('[data-checkout="whatsapp"]'); if (wb) wb.textContent = priced ? T('Pedir por WhatsApp', 'Order on WhatsApp') : T('Pedir cotización por WhatsApp', 'Ask for a quote on WhatsApp');
+  const bb = $('[data-checkout="bank"]'); if (bb) bb.hidden = !priced;
+  const el = $('#cartItems'); if (!el) return;
+  if (!lines.length) {
+    el.innerHTML = `<div class="drawer__empty"><p>${T('Tu carrito está vacío. Empieza por el catálogo o deja que te asesoremos.', 'Your cart is empty. Start with the catalogue or let us advise you.')}</p><a class="btn btn--ink" href="marketplace.html#catalogo">${T('Ver el catálogo', 'See the catalogue')}</a></div>`;
+    return;
+  }
+  el.innerHTML = lines.map(({ p, q }) => `
+    <div class="citem">
+      <img src="img/sm/${p.img}.jpg" alt="" loading="lazy">
+      <div><div class="citem__name">${esc(T(p.name, p.en))}</div><div class="citem__price">${p.price == null ? T('Precio a consultar', 'Price on request') : money(p.price * q)}</div></div>
+      <div class="qty"><button type="button" data-qty="-1" data-id="${p.id}" aria-label="${T('Quitar uno', 'Remove one')}">−</button><span>${q}</span><button type="button" data-qty="1" data-id="${p.id}" aria-label="${T('Agregar uno', 'Add one')}">+</button></div>
+    </div>`).join('');
+}
+
+let _cartFocus = null;
+function openCart() {
+  _cartFocus = document.activeElement; updateCart();
+  $('#scrim').classList.add('is-open');
+  const d = $('#cartDrawer'); d.classList.add('is-open'); d.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('is-locked');
+  const x = $('[data-close-cart]'); if (x) x.focus();
+}
+function closeCart() {
+  const d = $('#cartDrawer'); if (!d || !d.classList.contains('is-open')) return;
+  $('#scrim').classList.remove('is-open'); d.classList.remove('is-open'); d.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('is-locked');
+  if (_cartFocus && _cartFocus.focus) _cartFocus.focus();
+}
+function orderText() {
+  const lines = cartLines(); if (!lines.length) return null;
+  const priced = cartPriced(lines);
+  const list = lines.map(({ p, q }) => `• ${q}x ${p.name}${p.price == null ? '' : ' - ' + money(p.price * q)}`).join('\n');
+  return priced ? `${list}\n\nTotal: ${money(lines.reduce((s, l) => s + l.p.price * l.q, 0))}` : list;
+}
+function checkoutWhatsApp() {
+  const o = orderText(); if (!o) return;
+  openWA(cartPriced(cartLines())
+    ? `Hola Crank! Quiero pedir:\n\n${o}`
+    : `Hola Crank! Quiero cotizar:\n\n${o}\n\n¿Me confirman precio, tallas y disponibilidad?`);
+}
+function renderBank() {
+  const d = $('#bankDlg'); if (!d) return;
+  const b = CRANK.bank;
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd><button class="copy" type="button" data-copy="${esc(v)}">${T('Copiar', 'Copy')}</button></div>`;
+  d.innerHTML = `
+    <div class="dlg__in">
+      <div class="dlg__head"><h2 class="dlg__title" id="bankTitle">${T('Transferencia bancaria', 'Bank transfer')}</h2><button class="xbtn" type="button" data-close-dlg aria-label="${T('Cerrar', 'Close')}">${I.x}</button></div>
+      ${b
+        ? `<p class="dlg__sub">${T('Haz la transferencia y envíanos el comprobante por WhatsApp para confirmar tu pedido.', 'Make the transfer and send us the receipt on WhatsApp to confirm your order.')}</p>
+           <dl class="bank">${row(T('Banco', 'Bank'), b.banco)}${row(T('Tipo', 'Type'), b.tipo)}${row(T('Número', 'Number'), b.numero)}${row('RUC / CI', b.ruc)}${row(T('Beneficiario', 'Beneficiary'), b.beneficiario)}${row('Email', CRANK.email)}</dl>`
+        : `<p class="dlg__sub">${T('Te enviamos los datos de la cuenta por WhatsApp junto con el resumen de tu pedido. Después nos mandas el comprobante por el mismo chat.', 'We send you the account details on WhatsApp with your order summary. Then you send us the receipt in the same chat.')}</p>`}
+      <div class="adv__nav"><button class="btn btn--line" type="button" data-close-dlg>${T('Cerrar', 'Close')}</button><button class="btn btn--lima" type="button" data-bank-send>${b ? T('Enviar comprobante', 'Send the receipt') : T('Pedir datos por WhatsApp', 'Ask for the details on WhatsApp')}</button></div>
+    </div>`;
+}
+function sendBankReceipt() {
+  const o = orderText(); if (!o) return;
+  openWA(CRANK.bank
+    ? `Hola Crank! Voy a hacer transferencia para mi pedido:\n\n${o}\n\nEnviaré el comprobante por aquí.`
+    : `Hola Crank! Quiero pagar por transferencia este pedido:\n\n${o}\n\n¿Me envían los datos de la cuenta?`);
+  closeDlg($('#bankDlg'));
+}
+/* Clics del marketplace. Devuelve true si el clic era suyo. */
+function marketHandle(t) {
+  const d = t.dataset;
+  if ('openCart' in d) { openCart(); return true; }
+  if ('closeCart' in d) { closeCart(); return true; }
+  if (d.add) { addToCart(d.add); closeDlg($('#quickDlg')); return true; }
+  if (d.qty) { changeQty(d.id, +d.qty); return true; }
+  if (d.quick) { openQuick(d.quick); return true; }
+  if (d.mkFilter) { renderMarket(d.mkFilter); return true; }
+  if (d.checkout) {
+    if (!cartLines().length) return true;
+    closeCart();
+    if (d.checkout === 'bank') { renderBank(); openDlg('bankDlg'); } else checkoutWhatsApp();
+    return true;
+  }
+  if ('bankSend' in d) { sendBankReceipt(); return true; }
+  if (d.copy) { const v = d.copy, done = () => showToast(T('Copiado: ', 'Copied: ') + v); try { navigator.clipboard.writeText(v).then(done, done); } catch (err) { done(); } return true; }
+  return false;
+}
+
 /* ====================== 9. ASESOR GUIADO ================================ */
 const ADVISOR_FLOWS = {
   compra: {
@@ -1003,8 +1326,9 @@ function initRail() {
 function initDelegation() {
   document.addEventListener('click', (e) => {
     const t = e.target.closest('button, a, [data-advisor]');
-    if (!t) { if (e.target.tagName === 'DIALOG') closeDlg(e.target); return; }
+    if (!t) { if (e.target.tagName === 'DIALOG') closeDlg(e.target); if (e.target.id === 'scrim') closeCart(); return; }
     const d = t.dataset;
+    if (marketHandle(t)) return;
     if (d.lang) return setLang(d.lang);
     if ('openMenu' in d) return toggleMenu(true);
     if ('closeMenu' in d) return toggleMenu(false);
@@ -1030,6 +1354,7 @@ function initDelegation() {
     if (d.routeOpen) return openRoute(d.routeOpen);
     if (d.tripSeed) { store.set('crank_trip_seed', d.tripSeed, true); return; }
     if (typeof tripHandle === 'function' && Object.keys(d).some((k) => k.indexOf('trip') === 0) && tripHandle(t)) return;
+    if (d.photos) return openPhotos(d.photos);
     if (d.signup) return openSignup(d.signup);
     if (d.signupCancel) { delete SIGNUPS[d.signupCancel]; store.set('crank_signups', JSON.stringify(SIGNUPS)); renderRodadas(); showToast(T('Quitado. Si ya escribiste a Crank, avísales también por WhatsApp.', 'Removed. If you already wrote to Crank, let them know on WhatsApp too.')); return; }
     if (d.calNav) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + +d.calNav, 1); return renderMonth(); }
@@ -1055,9 +1380,12 @@ function initDelegation() {
     if (t.id === 'voteIdea') { const b = $('[data-vote-send]'); if (b) b.disabled = !(VOTES.picks.length || t.value.trim()); }
   });
   document.addEventListener('change', (e) => { if (e.target.id === 'tripStart') { TRIP.start = e.target.value; tripSave(); renderTrip(); } });
-  document.addEventListener('submit', (e) => { if (e.target.matches('[data-signup-form]')) { e.preventDefault(); submitSignup(e.target); } });
+  document.addEventListener('submit', (e) => {
+    if (e.target.matches('[data-signup-form]')) { e.preventDefault(); submitSignup(e.target); }
+    if (e.target.matches('[data-photos-form]')) { e.preventDefault(); submitPhotos(e.target); }
+  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') toggleMenu(false);
+    if (e.key === 'Escape') { closeCart(); toggleMenu(false); }
     if (e.key === 'Enter' && e.target.matches('[data-adv-field]')) { e.preventDefault(); advisorNext(); }
   });
 }
@@ -1066,7 +1394,7 @@ function initDelegation() {
 let _navSync = null;
 function renderAll() {
   renderChrome(); applyLang(); renderGlobalsText();
-  renderServices(); renderTracker(); renderRouteLists(); renderRodadas(); renderVotes(); renderTrip();
+  renderServices(); renderMarket(); renderTracker(); renderRouteLists(); renderRodadas(); renderNextRide(); renderVotes(); renderTrip();
   renderStatus(); if (_navSync) _navSync();
   if ($('#advisorDlg') && $('#advisorDlg').open) renderAdvisor();
 }
