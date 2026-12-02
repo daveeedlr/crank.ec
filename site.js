@@ -67,8 +67,14 @@ const ROUTES = [
    route = id de ROUTES (opcional). type: 'ride' | 'female' | 'gravel' | 'evento'.
    form = enlace del formulario de Google para inscribirse (opcional). Si está, el botón de inscripción abre el formulario.
    img = foto o cartel de la rodada en /img (opcional). Sin img se usa la foto de la ruta.
-   La rodada más próxima aparece sola en «Próxima rodada», encima de «Ya rodamos». */
+   meet = punto de encuentro y fee = valor de la inscripción en dólares (opcionales).
+   La sección encima de «Ya rodamos» muestra la rodada marcada con featured: true; si no hay ninguna, la más próxima. */
 const RODADAS = [
+  { id: 'epic-ride-pucara-2026', date: '2026-10-10', title: 'Epic Ride Pucará 2026', type: 'ride', route: 'pucara', featured: true,
+    form: 'https://docs.google.com/forms/d/e/1FAIpQLSfkdcVu4AMjk0Uzgox-khY5sQPD3w1_v45SCni51r_O92xR2g/viewform',
+    meet: 'Parqueadero del restaurante El Colibrí', fee: 48,
+    es: 'Nuestro paseo de aniversario a la Sucursal del Cielo, con carros de apoyo y transporte de regreso desde Pucará hasta El Colibrí.',
+    en: 'Our anniversary ride to the Sucursal del Cielo, with support cars and transport back from Pucará to El Colibrí.' },
   { id: 'last-dance-2026', month: '2026-12', title: 'The Last Dance', type: 'ride', route: 'puertos',
     es: 'El cierre del año. Reto autoabastecido de tres puertos.', en: 'Our end-of-year ride. A self-supported three-climb challenge.' },
   { id: 'first-long-ride-2027', month: '2027-02', title: 'First Long Ride', type: 'ride', route: 'cojitambo',
@@ -87,9 +93,6 @@ const RODADAS = [
    drive = enlace de la carpeta (opcional). Si está, aparece «Ya tengo acceso: abrir la carpeta»; Drive solo la abre a quien fue aprobado. */
 const GALLERIES = [
   { id: 'epic-ride-pucara-2026', name: 'Epic Ride Pucará 2026', drive: '' },
-  { id: 'ingapirca-2026', name: 'Ingapirca MTB & Gravel 2026', drive: '' },
-  { id: 'first-long-ride-2026', name: 'First Long Ride 2026', drive: '' },
-  { id: 'last-dance-2025', name: 'The Last Dance 2025', drive: '' },
 ];
 
 /* VOTACIÓN: rodadas que la comunidad puede pedir. */
@@ -680,8 +683,9 @@ function renderRodadas() {
 /* PRÓXIMA RODADA: la más cercana del calendario, con foto, datos e inscripción. */
 function renderNextRide() {
   $$('[data-next-ride]').forEach((el) => {
-    const ev = upcoming()[0];
+    const ev = RODADAS.find((x) => x.featured) || upcoming()[0];
     if (!ev) { el.innerHTML = ''; return; }
+    const ahead = ev.date ? ev.date >= todayISO() : evMonth(ev) >= todayISO().slice(0, 7);
     const r = routeById(ev.route), img = ev.img || (r && r.img) || 'evento-salida';
     const when = ev.date
       ? `${cap(fmtDate(parseISO(ev.date), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}${ev.time ? ', ' + ev.time : ''}`
@@ -694,10 +698,11 @@ function renderNextRide() {
     <section class="sec sec--sand" id="proxima" aria-labelledby="next-t"><div class="wrap split">
       <div class="split__media">${pic(img, ev.title, '(max-width: 900px) 100vw, 40vw')}</div>
       <div class="split__body">
-        <p class="label poster__date">${T('Próxima rodada', 'Next ride')}: ${when}</p>
+        <p class="label poster__date">${ahead ? T('Próxima rodada', 'Next ride') + ': ' : ''}${when}</p>
         <h2 class="h2" id="next-t">${esc(ev.title)}</h2>
         <p class="lede">${esc(T(ev.es, ev.en))}</p>
         ${r ? routeStats(r) + lvlMeter(routeLevel(r)) : ''}
+        ${ev.meet || ev.fee ? `<ul class="stats label">${ev.meet ? `<li>${I.pin}${T('Punto de encuentro', 'Meeting point')}: ${esc(ev.meet)}</li>` : ''}${ev.fee ? `<li>${T('Inscripción', 'Entry')}: ${money(ev.fee)}</li>` : ''}</ul>` : ''}
         ${flags.length ? `<p class="muted">${flags.map(esc).join('. ')}.</p>` : ''}
         <div class="btn-row">${cta}${r ? `<button class="btn btn--line" type="button" data-route-open="${r.id}">${T('Ver la ruta', 'View the route')}</button>` : ''}</div>
       </div>
