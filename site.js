@@ -111,6 +111,10 @@ const VOTE_OPTIONS = [
    cat y sub = claves de MARKET_CATS (categoría y subcategoría). gender: 'h' hombre, 'm' mujer, 'u' unisex (solo indumentaria).
    sizes = tallas que se eligen antes de añadir al carrito (opcional).
    price: número en dólares, o null = «Consultar» (Crank confirma precio y disponibilidad por WhatsApp).
+   cond: 'nuevo' (por defecto), 'anterior' (temporada anterior) o 'usado' (segunda mano, Crank lo revisa y lo publica).
+   Para temporada anterior y usado: rrp = precio original (se muestra tachado con el % de descuento),
+   size = talla única del artículo usado, condition = estado ('Como nuevo', 'Muy bueno', 'Bueno', 'Con detalles'),
+   seller = nombre del vendedor (solo nombre), notes = descripción del vendedor, sold: true = se muestra «Vendido».
    Catálogo provisional armado con productos de las marcas (dic 2026): se reemplaza por el inventario real de la tienda.
    Cuando todos los productos del carrito tienen precio, aparece el total y el pago por transferencia. */
 const PRODUCTS = [
@@ -120,14 +124,32 @@ const PRODUCTS = [
   { id: "cube-reaction", name: "Cube Reaction", en: "Cube Reaction", brand: "Cube", cat: "bicis", sub: "montana", price: null, img: "mk-cube-reaction-1", tag: "Distribuidor oficial", tagEn: "Official dealer", attrs: ["MTB", "Hardtail"], attrsEn: ["MTB", "Hardtail"], ideal: "senderos y cross country en los Andes", idealEn: "trails and cross country in the Andes" },
   { id: "cube-stereo", name: "Cube Stereo", en: "Cube Stereo", brand: "Cube", cat: "bicis", sub: "montana", price: null, img: "mk-cube-stereo-1", tag: "Distribuidor oficial", tagEn: "Official dealer", attrs: ["MTB", "Doble suspensión"], attrsEn: ["MTB", "Full suspension"], ideal: "trail y bajadas técnicas", idealEn: "trail riding and technical descents" },
   { id: "cube-nuroad", name: "Cube Nuroad", en: "Cube Nuroad", brand: "Cube", cat: "bicis", sub: "gravel", price: null, img: "mk-cube-nuroad-1", tag: "Distribuidor oficial", tagEn: "Official dealer", attrs: ["Gravel", "Bikepacking"], attrsEn: ["Gravel", "Bikepacking"], ideal: "asfalto, trocha y viajes largos", idealEn: "tarmac, dirt roads and long trips" },
-  { id: "uc-jersey-chroma-h", name: "Jersey Chroma de hombre", en: "Men's Chroma jersey", brand: "Universal Colours", cat: "indumentaria", sub: "jerseys", gender: "h", price: null, img: "mk-uc-jersey-chroma-h-1", imgs: ["mk-uc-jersey-chroma-h-1", "mk-uc-jersey-chroma-h-2", "mk-uc-jersey-chroma-h-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["XS", "S", "M", "L", "XL", "2XL"], attrs: ["Hombre", "Manga corta", "Earth Red"], attrsEn: ["Men", "Short sleeve", "Earth Red"], ideal: "las salidas de todos los días", idealEn: "everyday rides" },
-  { id: "uc-jersey-chroma-m", name: "Jersey Chroma de mujer", en: "Women's Chroma jersey", brand: "Universal Colours", cat: "indumentaria", sub: "jerseys", gender: "m", price: null, img: "mk-uc-jersey-chroma-m-1", imgs: ["mk-uc-jersey-chroma-m-1", "mk-uc-jersey-chroma-m-2", "mk-uc-jersey-chroma-m-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["2XS", "XS", "S", "M", "L", "XL"], attrs: ["Mujer", "Manga corta", "Almond"], attrsEn: ["Women", "Short sleeve", "Almond"], ideal: "las salidas de todos los días", idealEn: "everyday rides" },
-  { id: "uc-chaleco-spectrum-h", name: "Chaleco Spectrum 2.0 de hombre", en: "Men's Spectrum Gilet 2.0", brand: "Universal Colours", cat: "indumentaria", sub: "chalecos", gender: "h", price: null, img: "mk-uc-chaleco-spectrum-h-1", imgs: ["mk-uc-chaleco-spectrum-h-1", "mk-uc-chaleco-spectrum-h-2", "mk-uc-chaleco-spectrum-h-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["XS", "S", "M", "L", "XL", "2XL"], attrs: ["Hombre", "Cortavientos", "Honey Gold"], attrsEn: ["Men", "Windproof", "Honey Gold"], ideal: "las mañanas frías de Cuenca", idealEn: "cold Cuenca mornings" },
-  { id: "uc-chaleco-spectrum-m", name: "Chaleco Spectrum 2.0 de mujer", en: "Women's Spectrum Gilet 2.0", brand: "Universal Colours", cat: "indumentaria", sub: "chalecos", gender: "m", price: null, img: "mk-uc-chaleco-spectrum-m-1", imgs: ["mk-uc-chaleco-spectrum-m-1", "mk-uc-chaleco-spectrum-m-2", "mk-uc-chaleco-spectrum-m-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["2XS", "XS", "S", "M", "L", "XL"], attrs: ["Mujer", "Cortavientos", "Honey Gold"], attrsEn: ["Women", "Windproof", "Honey Gold"], ideal: "las mañanas frías de Cuenca", idealEn: "cold Cuenca mornings" },
-  { id: "uc-casaca-mono-lluvia-h", name: "Casaca de lluvia Mono de hombre", en: "Men's Mono Rain Jacket", brand: "Universal Colours", cat: "indumentaria", sub: "casacas", gender: "h", price: null, img: "mk-uc-casaca-mono-lluvia-h-1", imgs: ["mk-uc-casaca-mono-lluvia-h-1", "mk-uc-casaca-mono-lluvia-h-2", "mk-uc-casaca-mono-lluvia-h-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["XS", "S", "M", "L", "XL", "2XL"], attrs: ["Hombre", "Impermeable", "Vivid Blue"], attrsEn: ["Men", "Waterproof", "Vivid Blue"], ideal: "la lluvia de la tarde en la sierra", idealEn: "afternoon rain in the highlands" },
-  { id: "uc-casaca-mono-m", name: "Casaca Mono de mujer", en: "Women's Mono Jacket", brand: "Universal Colours", cat: "indumentaria", sub: "casacas", gender: "m", price: null, img: "mk-uc-casaca-mono-m-1", imgs: ["mk-uc-casaca-mono-m-1", "mk-uc-casaca-mono-m-2", "mk-uc-casaca-mono-m-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["2XS", "XS", "S", "M", "L", "XL"], attrs: ["Mujer", "Abrigada", "Dusty Rose"], attrsEn: ["Women", "Insulated", "Dusty Rose"], ideal: "los descensos fríos y los días nublados", idealEn: "cold descents and cloudy days" },
-  { id: "uc-licra-chroma-cargo-h", name: "Licra Chroma Cargo de hombre", en: "Men's Chroma Cargo Bib Shorts", brand: "Universal Colours", cat: "indumentaria", sub: "licras", gender: "h", price: null, img: "mk-uc-licra-chroma-cargo-h-1", imgs: ["mk-uc-licra-chroma-cargo-h-1", "mk-uc-licra-chroma-cargo-h-2", "mk-uc-licra-chroma-cargo-h-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["XS", "S", "M", "L", "XL", "2XL"], attrs: ["Hombre", "Con bolsillos", "Slate Blue"], attrsEn: ["Men", "With pockets", "Slate Blue"], ideal: "gravel y rodadas largas", idealEn: "gravel and long rides" },
-  { id: "uc-licra-chroma-cargo-m", name: "Licra Chroma Cargo de mujer", en: "Women's Chroma Cargo Bib Shorts", brand: "Universal Colours", cat: "indumentaria", sub: "licras", gender: "m", price: null, img: "mk-uc-licra-chroma-cargo-m-1", imgs: ["mk-uc-licra-chroma-cargo-m-1", "mk-uc-licra-chroma-cargo-m-2", "mk-uc-licra-chroma-cargo-m-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["2XS", "XS", "S", "M", "L", "XL"], attrs: ["Mujer", "Con bolsillos", "Navy Blue"], attrsEn: ["Women", "With pockets", "Navy Blue"], ideal: "gravel y rodadas largas", idealEn: "gravel and long rides" },
+  { id: "uc-fleece-almond", name: "Chaqueta polar unisex, Almond Beige", en: "Unisex Fleece Jacket, Almond Beige", brand: "Universal Colours", cat: "indumentaria", sub: "casacas", gender: "u", price: null, img: "mk-uc-fleece-almond-1", imgs: ["mk-uc-fleece-almond-1", "mk-uc-fleece-almond-2", "mk-uc-fleece-almond-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["XS", "S"], attrs: ["Unisex", "Polar", "Abrigada", "Almond Beige"], attrsEn: ["Unisex", "Fleece", "Warm", "Almond Beige"], ideal: "el café después de la rodada y los días fríos", idealEn: "post-ride coffee and cold days" },
+  { id: "uc-mono-jersey-m-portobello", name: "Jersey Mono de mujer, Portobello Grey", en: "Women's Mono Short Sleeve Jersey, Portobello Grey", brand: "Universal Colours", cat: "indumentaria", sub: "jerseys", gender: "m", price: null, img: "mk-uc-mono-jersey-m-portobello-1", imgs: ["mk-uc-mono-jersey-m-portobello-1", "mk-uc-mono-jersey-m-portobello-2", "mk-uc-mono-jersey-m-portobello-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M"], attrs: ["Mujer", "Manga corta", "Portobello Grey"], attrsEn: ["Women", "Short sleeve", "Portobello Grey"], ideal: "las salidas de todos los días", idealEn: "everyday rides" },
+  { id: "uc-mono-jersey-m-navy", name: "Jersey Mono de mujer, Navy Blue", en: "Women's Mono Short Sleeve Jersey, Navy Blue", brand: "Universal Colours", cat: "indumentaria", sub: "jerseys", gender: "m", price: null, img: "mk-uc-mono-jersey-m-navy-1", imgs: ["mk-uc-mono-jersey-m-navy-1", "mk-uc-mono-jersey-m-navy-2", "mk-uc-mono-jersey-m-navy-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M"], attrs: ["Mujer", "Manga corta", "Navy Blue"], attrsEn: ["Women", "Short sleeve", "Navy Blue"], ideal: "las salidas de todos los días", idealEn: "everyday rides" },
+  { id: "uc-chroma-light-jersey-m-vivid", name: "Jersey Chroma Light de mujer, Vivid Blue", en: "Women's Chroma Light Short Sleeve Jersey, Vivid Blue", brand: "Universal Colours", cat: "indumentaria", sub: "jerseys", gender: "m", price: null, img: "mk-uc-chroma-light-jersey-m-vivid-1", imgs: ["mk-uc-chroma-light-jersey-m-vivid-1", "mk-uc-chroma-light-jersey-m-vivid-2", "mk-uc-chroma-light-jersey-m-vivid-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M"], attrs: ["Mujer", "Manga corta", "Liviano", "Vivid Blue"], attrsEn: ["Women", "Short sleeve", "Lightweight", "Vivid Blue"], ideal: "días de calor y subidas largas", idealEn: "hot days and long climbs" },
+  { id: "uc-mono-rain-m-almond", name: "Casaca de lluvia Mono de mujer, Almond Beige", en: "Women's Mono Rain Jacket, Almond Beige", brand: "Universal Colours", cat: "indumentaria", sub: "casacas", gender: "m", price: null, img: "mk-uc-mono-rain-m-almond-1", imgs: ["mk-uc-mono-rain-m-almond-1", "mk-uc-mono-rain-m-almond-2", "mk-uc-mono-rain-m-almond-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S"], attrs: ["Mujer", "Impermeable", "Almond Beige"], attrsEn: ["Women", "Waterproof", "Almond Beige"], ideal: "la lluvia de la tarde en la sierra", idealEn: "afternoon rain in the highlands" },
+  { id: "uc-chroma-bib-m-slate", name: "Licra Chroma de mujer, Slate Blue", en: "Women's Chroma Bib Shorts, Slate Blue", brand: "Universal Colours", cat: "indumentaria", sub: "licras", gender: "m", price: null, img: "mk-uc-chroma-bib-m-slate-1", imgs: ["mk-uc-chroma-bib-m-slate-1", "mk-uc-chroma-bib-m-slate-2", "mk-uc-chroma-bib-m-slate-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M"], attrs: ["Mujer", "Con tirantes", "Slate Blue"], attrsEn: ["Women", "Bib shorts", "Slate Blue"], ideal: "rodadas largas", idealEn: "long rides" },
+  { id: "uc-chroma-bib-m-black", name: "Licra Chroma de mujer, Black", en: "Women's Chroma Bib Shorts, Black", brand: "Universal Colours", cat: "indumentaria", sub: "licras", gender: "m", price: null, img: "mk-uc-chroma-bib-m-black-1", imgs: ["mk-uc-chroma-bib-m-black-1", "mk-uc-chroma-bib-m-black-2", "mk-uc-chroma-bib-m-black-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S"], attrs: ["Mujer", "Con tirantes", "Black"], attrsEn: ["Women", "Bib shorts", "Black"], ideal: "rodadas largas", idealEn: "long rides" },
+  { id: "uc-chroma-bib-m-bark", name: "Licra Chroma de mujer, Heavy Bark Brown", en: "Women's Chroma Bib Shorts, Heavy Bark Brown", brand: "Universal Colours", cat: "indumentaria", sub: "licras", gender: "m", price: null, img: "mk-uc-chroma-bib-m-bark-1", imgs: ["mk-uc-chroma-bib-m-bark-1", "mk-uc-chroma-bib-m-bark-2", "mk-uc-chroma-bib-m-bark-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["M"], attrs: ["Mujer", "Con tirantes", "Heavy Bark Brown"], attrsEn: ["Women", "Bib shorts", "Heavy Bark Brown"], ideal: "rodadas largas", idealEn: "long rides" },
+  { id: "uc-mono-jersey-h-navy", name: "Jersey Mono de hombre, Navy Blue", en: "Men's Mono Short Sleeve Jersey, Navy Blue", brand: "Universal Colours", cat: "indumentaria", sub: "jerseys", gender: "h", price: null, img: "mk-uc-mono-jersey-h-navy-1", imgs: ["mk-uc-mono-jersey-h-navy-1", "mk-uc-mono-jersey-h-navy-2", "mk-uc-mono-jersey-h-navy-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M", "L"], attrs: ["Hombre", "Manga corta", "Navy Blue"], attrsEn: ["Men", "Short sleeve", "Navy Blue"], ideal: "las salidas de todos los días", idealEn: "everyday rides" },
+  { id: "uc-chroma-bib-h-navy", name: "Licra Chroma de hombre, Navy Blue", en: "Men's Chroma Bib Shorts, Navy Blue", brand: "Universal Colours", cat: "indumentaria", sub: "licras", gender: "h", price: null, img: "mk-uc-chroma-bib-h-navy-1", imgs: ["mk-uc-chroma-bib-h-navy-1", "mk-uc-chroma-bib-h-navy-2", "mk-uc-chroma-bib-h-navy-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M", "L"], attrs: ["Hombre", "Con tirantes", "Navy Blue"], attrsEn: ["Men", "Bib shorts", "Navy Blue"], ideal: "rodadas largas", idealEn: "long rides" },
+  { id: "uc-chroma-bib-h-slate", name: "Licra Chroma de hombre, Slate Blue", en: "Men's Chroma Bib Shorts, Slate Blue", brand: "Universal Colours", cat: "indumentaria", sub: "licras", gender: "h", price: null, img: "mk-uc-chroma-bib-h-slate-1", imgs: ["mk-uc-chroma-bib-h-slate-1", "mk-uc-chroma-bib-h-slate-2", "mk-uc-chroma-bib-h-slate-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["M"], attrs: ["Hombre", "Con tirantes", "Slate Blue"], attrsEn: ["Men", "Bib shorts", "Slate Blue"], ideal: "rodadas largas", idealEn: "long rides" },
+  { id: "uc-chroma-bib-h-bark", name: "Licra Chroma de hombre, Heavy Bark Brown", en: "Men's Chroma Bib Shorts, Heavy Bark Brown", brand: "Universal Colours", cat: "indumentaria", sub: "licras", gender: "h", price: null, img: "mk-uc-chroma-bib-h-bark-1", imgs: ["mk-uc-chroma-bib-h-bark-1", "mk-uc-chroma-bib-h-bark-2", "mk-uc-chroma-bib-h-bark-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["M"], attrs: ["Hombre", "Con tirantes", "Heavy Bark Brown"], attrsEn: ["Men", "Bib shorts", "Heavy Bark Brown"], ideal: "rodadas largas", idealEn: "long rides" },
+  { id: "uc-chroma-bib-h-blackbronze", name: "Licra Chroma de hombre, Black/Bronze", en: "Men's Chroma Bib Shorts, Black/Bronze", brand: "Universal Colours", cat: "indumentaria", sub: "licras", gender: "h", price: null, img: "mk-uc-chroma-bib-h-blackbronze-1", imgs: ["mk-uc-chroma-bib-h-blackbronze-1", "mk-uc-chroma-bib-h-blackbronze-2", "mk-uc-chroma-bib-h-blackbronze-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["L"], attrs: ["Hombre", "Con tirantes", "Black/Bronze"], attrsEn: ["Men", "Bib shorts", "Black/Bronze"], ideal: "rodadas largas", idealEn: "long rides" },
+  { id: "uc-chroma-jersey-h-midnight", name: "Jersey Chroma de hombre, Midnight Blue", en: "Men's Chroma Short Sleeve Jersey, Midnight Blue", brand: "Universal Colours", cat: "indumentaria", sub: "jerseys", gender: "h", price: null, img: "mk-uc-chroma-jersey-h-midnight-1", imgs: ["mk-uc-chroma-jersey-h-midnight-1", "mk-uc-chroma-jersey-h-midnight-2", "mk-uc-chroma-jersey-h-midnight-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M"], attrs: ["Hombre", "Manga corta", "Midnight Blue"], attrsEn: ["Men", "Short sleeve", "Midnight Blue"], ideal: "rodadas largas y ritmo de grupo", idealEn: "long rides and group pace" },
+  { id: "uc-chroma-jersey-h-golden", name: "Jersey Chroma de hombre, Golden Brown", en: "Men's Chroma Short Sleeve Jersey, Golden Brown", brand: "Universal Colours", cat: "indumentaria", sub: "jerseys", gender: "h", price: null, img: "mk-uc-chroma-jersey-h-golden-1", imgs: ["mk-uc-chroma-jersey-h-golden-1", "mk-uc-chroma-jersey-h-golden-2", "mk-uc-chroma-jersey-h-golden-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M"], attrs: ["Hombre", "Manga corta", "Golden Brown"], attrsEn: ["Men", "Short sleeve", "Golden Brown"], ideal: "rodadas largas y ritmo de grupo", idealEn: "long rides and group pace" },
+  { id: "uc-chroma-jersey-h-earthred", name: "Jersey Chroma de hombre, Earth Red", en: "Men's Chroma Short Sleeve Jersey, Earth Red", brand: "Universal Colours", cat: "indumentaria", sub: "jerseys", gender: "h", price: null, img: "mk-uc-chroma-jersey-h-earthred-1", imgs: ["mk-uc-chroma-jersey-h-earthred-1", "mk-uc-chroma-jersey-h-earthred-2", "mk-uc-chroma-jersey-h-earthred-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M"], attrs: ["Hombre", "Manga corta", "Earth Red"], attrsEn: ["Men", "Short sleeve", "Earth Red"], ideal: "rodadas largas y ritmo de grupo", idealEn: "long rides and group pace" },
+  { id: "uc-gilet-violet", name: "Chaleco Spectrum 2.0 unisex, Iridescent Violet", en: "Unisex Spectrum Gilet 2.0, Iridescent Violet", brand: "Universal Colours", cat: "indumentaria", sub: "chalecos", gender: "u", price: null, img: "mk-uc-gilet-violet-1", imgs: ["mk-uc-gilet-violet-1", "mk-uc-gilet-violet-2", "mk-uc-gilet-violet-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M", "L"], attrs: ["Unisex", "Cortavientos", "Reflectivo", "Iridescent Violet"], attrsEn: ["Unisex", "Windproof", "Reflective", "Iridescent Violet"], ideal: "las mañanas frías de Cuenca", idealEn: "cold Cuenca mornings" },
+  { id: "uc-gilet-amethyst", name: "Chaleco Spectrum 2.0 unisex, Amethyst Purple", en: "Unisex Spectrum Gilet 2.0, Amethyst Purple", brand: "Universal Colours", cat: "indumentaria", sub: "chalecos", gender: "u", price: null, img: "mk-uc-gilet-amethyst-1", imgs: ["mk-uc-gilet-amethyst-1", "mk-uc-gilet-amethyst-2", "mk-uc-gilet-amethyst-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M", "L"], attrs: ["Unisex", "Cortavientos", "Amethyst Purple"], attrsEn: ["Unisex", "Windproof", "Amethyst Purple"], ideal: "las mañanas frías de Cuenca", idealEn: "cold Cuenca mornings" },
+  { id: "uc-mitts-black", name: "Guantes Mono Mitts, Black", en: "Mono Mitts, Black", brand: "Universal Colours", cat: "indumentaria", sub: "accesorios", gender: "u", price: null, img: "mk-uc-mitts-black-1", imgs: ["mk-uc-mitts-black-1", "mk-uc-mitts-black-2", "mk-uc-mitts-black-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S", "M", "L"], attrs: ["Unisex", "Guantes", "Dedos cortos", "Black"], attrsEn: ["Unisex", "Gloves", "Short finger", "Black"], ideal: "agarre y comodidad en cada salida", idealEn: "grip and comfort on every ride" },
+  { id: "uc-knee-black", name: "Calentadores de rodilla, Black", en: "Knee Warmers, Black", brand: "Universal Colours", cat: "indumentaria", sub: "accesorios", gender: "u", price: null, img: "mk-uc-knee-black-1", imgs: ["mk-uc-knee-black-1", "mk-uc-knee-black-2", "mk-uc-knee-black-3"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["M/L"], attrs: ["Unisex", "Calentadores", "Black"], attrsEn: ["Unisex", "Warmers", "Black"], ideal: "salidas temprano que luego calientan", idealEn: "early starts that warm up later" },
+  { id: "uc-socks-black", name: "Medias Mono Summer, Black", en: "Mono Summer Socks, Black", brand: "Universal Colours", cat: "indumentaria", sub: "accesorios", gender: "u", price: null, img: "mk-uc-socks-black-1", tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S/M", "L/XL"], attrs: ["Unisex", "Medias", "Black"], attrsEn: ["Unisex", "Socks", "Black"], ideal: "todo el año", idealEn: "all year round" },
+  { id: "uc-socks-white", name: "Medias Mono Summer, White", en: "Mono Summer Socks, White", brand: "Universal Colours", cat: "indumentaria", sub: "accesorios", gender: "u", price: null, img: "mk-uc-socks-white-1", tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", sizes: ["S/M", "L/XL"], attrs: ["Unisex", "Medias", "White"], attrsEn: ["Unisex", "Socks", "White"], ideal: "todo el año", idealEn: "all year round" },
+  { id: "uc-musette-violet", name: "Musette Spectrum, Iridescent Violet", en: "Spectrum Musette, Iridescent Violet", brand: "Universal Colours", cat: "indumentaria", sub: "accesorios", gender: "u", price: null, img: "mk-uc-musette-violet-1", imgs: ["mk-uc-musette-violet-1", "mk-uc-musette-violet-2"], tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", attrs: ["Unisex", "Bolso", "Talla única", "Iridescent Violet"], attrsEn: ["Unisex", "Bag", "One size", "Iridescent Violet"], ideal: "llevar lo necesario al café o a la rodada", idealEn: "carrying the essentials to the café or the ride" },
+  { id: "uc-bottle-bronze", name: "Caramañola biodegradable 500 ml, Bronze", en: "Biodegradable Bottle 500ml, Bronze", brand: "Universal Colours", cat: "indumentaria", sub: "accesorios", gender: "u", price: null, img: "mk-uc-bottle-bronze-1", tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", attrs: ["Unisex", "Caramañola", "500 ml", "Bronze"], attrsEn: ["Unisex", "Bottle", "500 ml", "Bronze"], ideal: "hidratarte en cada salida", idealEn: "staying hydrated on every ride" },
+  { id: "uc-bottle-white", name: "Caramañola biodegradable 500 ml, White", en: "Biodegradable Bottle 500ml, White", brand: "Universal Colours", cat: "indumentaria", sub: "accesorios", gender: "u", price: null, img: "mk-uc-bottle-white-1", tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", attrs: ["Unisex", "Caramañola", "500 ml", "White"], attrsEn: ["Unisex", "Bottle", "500 ml", "White"], ideal: "hidratarte en cada salida", idealEn: "staying hydrated on every ride" },
+  { id: "uc-bottle-black", name: "Caramañola biodegradable 500 ml, Black", en: "Biodegradable Bottle 500ml, Black", brand: "Universal Colours", cat: "indumentaria", sub: "accesorios", gender: "u", price: null, img: "mk-uc-bottle-black-1", tag: "Preventa", tagEn: "Pre-order", tagTone: "lima", attrs: ["Unisex", "Caramañola", "500 ml", "Black"], attrsEn: ["Unisex", "Bottle", "500 ml", "Black"], ideal: "hidratarte en cada salida", idealEn: "staying hydrated on every ride" },
   { id: "chalecos-crank", name: "Chalecos Crank", en: "Crank vests", brand: "Crank", cat: "indumentaria", sub: "chalecos", gender: "u", price: null, img: "indumentaria-chalecos", tag: "Crank", tagTone: "lima", attrs: ["Unisex", "Edición Crank"], attrsEn: ["Unisex", "Crank edition"], ideal: "las mañanas frías de Cuenca", idealEn: "cold Cuenca mornings" },
   { id: "kask-protone-icon", name: "Kask Protone Icon", en: "Kask Protone Icon", brand: "Kask", cat: "cascos", sub: "cascos", price: null, img: "mk-kask-protone-icon-1", sizes: ["S", "M", "L"], attrs: ["Casco", "Ruta"], attrsEn: ["Helmet", "Road"], ideal: "ruta rápida con buena ventilación", idealEn: "fast road riding with good ventilation" },
   { id: "kask-utopia-y", name: "Kask Utopia Y", en: "Kask Utopia Y", brand: "Kask", cat: "cascos", sub: "cascos", price: null, img: "mk-kask-utopia-y-1", imgs: ["mk-kask-utopia-y-1", "mk-kask-utopia-y-2"], sizes: ["S", "M", "L"], attrs: ["Casco", "Aero"], attrsEn: ["Helmet", "Aero"], ideal: "ir rápido en llano y en grupo", idealEn: "going fast on the flat and in the group" },
@@ -142,18 +164,20 @@ const PRODUCTS = [
   { id: "conti-kryptotal-re", name: "Continental Kryptotal-Re", en: "Continental Kryptotal-Re", brand: "Continental", cat: "llantas", sub: "mtb", price: null, img: "mk-conti-kryptotal-re-1", attrs: ["Llanta", "MTB", "Trasera"], attrsEn: ["Tyre", "MTB", "Rear"], ideal: "enduro y senderos técnicos", idealEn: "enduro and technical trails" },
   { id: "maxxis-rekon", name: "Maxxis Rekon", en: "Maxxis Rekon", brand: "Maxxis", cat: "llantas", sub: "mtb", price: null, img: "mk-maxxis-rekon-1", attrs: ["Llanta", "MTB"], attrsEn: ["Tyre", "MTB"], ideal: "trail y cross country", idealEn: "trail and cross country" },
   { id: "maxxis-minion-dhf", name: "Maxxis Minion DHF", en: "Maxxis Minion DHF", brand: "Maxxis", cat: "llantas", sub: "mtb", price: null, img: "mk-maxxis-minion-dhf-1", attrs: ["Llanta", "MTB", "Delantera"], attrsEn: ["Tyre", "MTB", "Front"], ideal: "agarre en curvas y bajadas", idealEn: "grip in corners and descents" },
-  { id: "styrkr-bar50", name: "Styrkr BAR50, caja surtida", en: "Styrkr BAR50 variety pack", brand: "Styrkr", cat: "nutricion", sub: "barras", price: null, img: "mk-styrkr-bar50-1", attrs: ["Barra", "50 g de carbohidratos"], attrsEn: ["Bar", "50 g carbs"], ideal: "comer en rodadas largas", idealEn: "eating on long rides" },
-  { id: "styrkr-gel50", name: "Styrkr GEL50 Cítricos", en: "Styrkr GEL50 Citrus", brand: "Styrkr", cat: "nutricion", sub: "geles", price: null, img: "mk-styrkr-gel50-1", attrs: ["Gel", "50 g de carbohidratos"], attrsEn: ["Gel", "50 g carbs"], ideal: "energía rápida antes de un puerto", idealEn: "quick energy before a climb" },
-  { id: "styrkr-mixplus", name: "Styrkr MIX+ Lima y menta", en: "Styrkr MIX+ Lime and mint", brand: "Styrkr", cat: "nutricion", sub: "hidratacion", price: null, img: "mk-styrkr-mixplus-1", attrs: ["Bebida", "Carbohidratos y electrolitos"], attrsEn: ["Drink mix", "Carbs and electrolytes"], ideal: "hidratarte y comer en la misma caramañola", idealEn: "drinking and fuelling from the same bottle" },
-  { id: "styrkr-slt07", name: "Styrkr SLT07 Cítricos", en: "Styrkr SLT07 Citrus", brand: "Styrkr", cat: "nutricion", sub: "hidratacion", price: null, img: "mk-styrkr-slt07-1", attrs: ["Tabletas", "Electrolitos"], attrsEn: ["Tablets", "Electrolytes"], ideal: "días de calor y mucho sudor", idealEn: "hot days and heavy sweating" },
 ];
+const MARKET_CONDS = [
+  { key: 'todo', es: 'Todo', en: 'All' },
+  { key: 'nuevo', es: 'Nuevo', en: 'New' },
+  { key: 'anterior', es: 'Temporadas anteriores', en: 'Previous seasons' },
+  { key: 'usado', es: 'Usado', en: 'Pre-owned' },
+];
+const condOf = (p) => p.cond || 'nuevo';
 const MARKET_CATS = [
   { key: 'todo', es: 'Todo', en: 'All' },
   { key: 'bicis', es: 'Bicicletas', en: 'Bikes', subs: [{ key: 'ruta', es: 'Ruta', en: 'Road' }, { key: 'montana', es: 'Montaña', en: 'Mountain' }, { key: 'gravel', es: 'Gravel', en: 'Gravel' }] },
-  { key: 'indumentaria', es: 'Indumentaria', en: 'Apparel', gender: true, subs: [{ key: 'jerseys', es: 'Jerseys', en: 'Jerseys' }, { key: 'chalecos', es: 'Chalecos', en: 'Gilets' }, { key: 'casacas', es: 'Casacas', en: 'Jackets' }, { key: 'licras', es: 'Licras', en: 'Bib shorts' }] },
+  { key: 'indumentaria', es: 'Indumentaria', en: 'Apparel', gender: true, subs: [{ key: 'jerseys', es: 'Jerseys', en: 'Jerseys' }, { key: 'chalecos', es: 'Chalecos', en: 'Gilets' }, { key: 'casacas', es: 'Casacas', en: 'Jackets' }, { key: 'licras', es: 'Licras', en: 'Bib shorts' }, { key: 'accesorios', es: 'Accesorios', en: 'Accessories' }] },
   { key: 'cascos', es: 'Cascos y gafas', en: 'Helmets and eyewear', subs: [{ key: 'cascos', es: 'Cascos', en: 'Helmets' }, { key: 'gafas', es: 'Gafas', en: 'Eyewear' }] },
   { key: 'llantas', es: 'Llantas', en: 'Tyres', subs: [{ key: 'ruta', es: 'Ruta', en: 'Road' }, { key: 'gravel', es: 'Gravel', en: 'Gravel' }, { key: 'mtb', es: 'MTB', en: 'MTB' }] },
-  { key: 'nutricion', es: 'Nutrición', en: 'Nutrition', subs: [{ key: 'barras', es: 'Barras', en: 'Bars' }, { key: 'geles', es: 'Geles', en: 'Gels' }, { key: 'hidratacion', es: 'Hidratación', en: 'Hydration' }] },
 ];
 
 /* SERVICIOS DEL TALLER. price: null = se cotiza. note = aclaración del precio (se marca con *). */
@@ -211,6 +235,7 @@ const I = {
   left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>',
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>',
   km: '<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>',
@@ -1060,15 +1085,78 @@ function productCard(p) {
   </article>`;
 }
 
-let _mk = { cat: 'todo', sub: '', g: '' };
+/* Tarjetas del marketplace (estilo Re:Wear): precio, precio original tachado y % de descuento, talla, estado y vendedor. */
+const offPct = (p) => (p.price != null && p.rrp && p.rrp > p.price ? Math.round((1 - p.price / p.rrp) * 100) : 0);
+function priceBlock(p) {
+  if (p.price == null) return `<strong>${T('Consultar', 'Ask')}</strong>`;
+  const off = offPct(p);
+  return `<strong>${money(p.price)}</strong>${p.rrp ? ` <s>${T('PVP', 'RRP')} ${money(p.rrp)}</s>` : ''}${off ? ` <b>-${off}%</b>` : ''}`;
+}
+const sizeText = (p) => (p.size ? p.size : p.sizes && p.sizes.length ? (p.sizes.length > 2 ? `${p.sizes[0]} ${T('a', 'to')} ${p.sizes[p.sizes.length - 1]}` : p.sizes.join(T(' y ', ' and '))) : '');
+function mkCard(p) {
+  const name = T(p.name, p.en);
+  const tag = p.sold ? '' : condOf(p) === 'usado' ? T('Usado', 'Pre-owned') : condOf(p) === 'anterior' ? T('Temporada anterior', 'Previous season') : p.tag ? T(p.tag, p.tagEn) : '';
+  const tone = condOf(p) === 'usado' ? 'lavanda' : condOf(p) === 'anterior' ? 'lima' : p.tagTone;
+  const z = sizeText(p);
+  return `
+  <article class="mcard${p.sold ? ' is-sold' : ''}">
+    <div class="mcard__media">
+      <button class="mcard__img" type="button" data-quick="${p.id}" aria-label="${esc(T('Ver detalle de ', 'See details of ') + name)}">
+        ${pic(p.img, name, '(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw')}
+        ${tag ? `<span class="pcard__tag label${tone ? ' is-' + tone : ''}">${esc(tag)}</span>` : ''}
+        ${p.sold ? `<span class="mcard__sold">${T('Vendido', 'Sold')}</span>` : ''}
+      </button>
+      ${p.sold ? '' : `<button class="mcard__bag" type="button" ${p.sizes ? `data-quick="${p.id}"` : `data-add="${p.id}"`} aria-label="${esc(T('Añadir al carrito: ', 'Add to cart: ') + name)}">${I.bag}</button>`}
+    </div>
+    <p class="mcard__brand label">${esc(p.brand)}</p>
+    <h3 class="mcard__name"><button type="button" data-quick="${p.id}">${esc(name)}</button></h3>
+    <p class="mcard__price">${p.sold ? `<span>${T('¡Te lo perdiste!', 'You missed it!')}</span>` : priceBlock(p)}</p>
+    ${z ? `<p class="mcard__meta">${p.size ? T('Talla', 'Size') : T('Tallas', 'Sizes')}: ${esc(z)}</p>` : ''}
+    ${p.condition ? `<p class="mcard__meta">${T('Estado', 'Condition')}: ${esc(p.condition)}</p>` : ''}
+    ${p.seller ? `<p class="mcard__seller">${T('Publicado por', 'Listed by')} ${esc(p.seller)}</p>` : ''}
+  </article>`;
+}
+function sellCard() {
+  return `
+  <article class="mcard mcard--sell">
+    <div class="mcard__sellbox">
+      <p class="label">${T('Segunda vida', 'Second life')}</p>
+      <h3 class="display">${T('Vende lo que ya no usas', 'Sell what you no longer ride')}</h3>
+      <p>${T('Bicis, ropa y equipo. Nos envías fotos, lo revisamos y lo publicamos por ti.', 'Bikes, apparel and gear. Send us photos, we check it and list it for you.')}</p>
+      <button class="btn btn--lima" type="button" data-sell>${T('Vender mi producto', 'Sell my item')} ${I.arrow}</button>
+    </div>
+  </article>`;
+}
+function mkEmpty() {
+  if (_mk.cond === 'usado') return `<div class="mk-empty"><h3 class="h3">${T('Todavía no hay productos usados publicados.', 'No pre-owned items listed yet.')}</h3><p>${T('Sé de los primeros en vender: bicis, ropa y equipo en buen estado. Crank lo revisa y lo publica por ti.', 'Be one of the first to sell: bikes, apparel and gear in good condition. Crank checks it and lists it for you.')}</p><div class="btn-row"><button class="btn btn--lima" type="button" data-sell>${T('Vender mi producto', 'Sell my item')} ${I.arrow}</button></div></div>`;
+  if (_mk.cond === 'anterior') return `<div class="mk-empty"><h3 class="h3">${T('Muy pronto: temporadas anteriores.', 'Coming soon: previous seasons.')}</h3><p>${T('Estamos preparando modelos de temporadas anteriores con descuento. Pregúntanos por WhatsApp qué tenemos hoy.', 'We are getting previous-season models ready at a discount. Ask us on WhatsApp what we have today.')}</p><div class="btn-row"><a class="btn btn--line" href="${wa(T('Hola Crank! ¿Qué tienen de temporadas anteriores?', 'Hi Crank! What do you have from previous seasons?'))}" target="_blank" rel="noopener">${T('Preguntar por WhatsApp', 'Ask on WhatsApp')}</a></div></div>`;
+  return `<p class="muted">${T('No hay productos con este filtro todavía. Pregúntanos por WhatsApp.', 'No products with this filter yet. Ask us on WhatsApp.')}</p>`;
+}
+function submitSell(form) {
+  const d = Object.fromEntries(new FormData(form));
+  openWA('Hola Crank! Quiero vender un producto en el marketplace.\n\n'
+    + `Nombre: ${d.nombre}\nWhatsApp: ${d.telefono}\nTipo: ${d.tipo}\nMarca y modelo: ${d.marca}\n`
+    + (d.talla ? `Talla: ${d.talla}\n` : '') + `Estado: ${d.estado}\n` + (d.anio ? `Año de compra: ${d.anio}\n` : '')
+    + `Precio que espero: $${d.precio}` + (d.pvp ? `\nPrecio original: $${d.pvp}` : '') + (d.mensaje ? `\nDetalles: ${d.mensaje}` : '')
+    + '\n\nTe envío las fotos en este chat.');
+  closeDlg($('#sellDlg')); form.reset();
+}
+function submitOffer(form) {
+  const p = findProduct(form.dataset.offerForm); if (!p) return;
+  const v = Number(new FormData(form).get('oferta'));
+  if (!v || v <= 0) { showToast(T('Escribe tu oferta en dólares', 'Enter your offer in dollars')); return; }
+  openWA(`Hola Crank! Quiero hacer una oferta por: ${p.name}${p.size ? ` (talla ${p.size})` : ''}.\nMi oferta: ${money(v)}${p.price != null ? ` (precio publicado ${money(p.price)})` : ''}.`);
+}
+let _mk = { cond: 'todo', cat: 'todo', sub: '', g: '' };
 function marketList() {
   const order = MARKET_CATS.map((c) => c.key);
-  return PRODUCTS.filter((p) => (_mk.cat === 'todo' || p.cat === _mk.cat) && (!_mk.sub || p.sub === _mk.sub) && (!_mk.g || p.gender === _mk.g || p.gender === 'u'))
+  return PRODUCTS.filter((p) => (_mk.cond === 'todo' || condOf(p) === _mk.cond) && (_mk.cat === 'todo' || p.cat === _mk.cat) && (!_mk.sub || p.sub === _mk.sub) && (!_mk.g || p.gender === _mk.g || p.gender === 'u'))
     .sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat));
 }
 function renderMarket(f) {
   if (f) {
-    if (f.cat != null && f.cat !== _mk.cat) { _mk = { cat: f.cat, sub: '', g: '' }; }
+    if (f.cond != null) _mk.cond = f.cond;
+    if (f.cat != null && f.cat !== _mk.cat) { _mk.cat = f.cat; _mk.sub = ''; _mk.g = ''; }
     if (f.sub != null) _mk.sub = f.sub;
     if (f.g != null) _mk.g = f.g;
   }
@@ -1076,14 +1164,24 @@ function renderMarket(f) {
   const grid = $('#productsGrid');
   if (grid) {
     const list = marketList();
-    grid.innerHTML = list.length ? list.map(productCard).join('') : `<p class="muted">${T('No hay productos con este filtro todavía. Pregúntanos por WhatsApp.', 'No products with this filter yet. Ask us on WhatsApp.')}</p>`;
+    const cards = list.map(mkCard);
+    if (_mk.cond !== 'anterior' && list.length) cards.splice(Math.min(7, cards.length), 0, sellCard());
+    grid.innerHTML = cards.length ? cards.join('') : mkEmpty();
+    const cnt = $('#mkCount'); if (cnt) cnt.textContent = T(`${list.length} ${list.length === 1 ? 'resultado' : 'resultados'}`, `${list.length} ${list.length === 1 ? 'result' : 'results'}`);
+    const tit = $('#mkTitle'); if (tit) { const c = MARKET_CONDS.find((x) => x.key === _mk.cond); tit.textContent = _mk.cond === 'todo' ? T('Compra todo', 'Shop all') : T(c.es, c.en); }
   }
+  const conds = $('#mkConds');
+  if (conds) conds.innerHTML = MARKET_CONDS.map((c) => {
+    const n = c.key === 'todo' ? PRODUCTS.length : PRODUCTS.filter((p) => condOf(p) === c.key).length;
+    return `<button type="button" role="tab" data-mk-cond="${c.key}" aria-selected="${c.key === _mk.cond}">${T(c.es, c.en)} <sup>${n}</sup></button>`;
+  }).join('');
   const chips = $('#shopFilters');
   if (chips) {
     chips.setAttribute('aria-label', T('Categorías', 'Categories'));
     chips.innerHTML = MARKET_CATS.map((c) => {
-      const n = c.key === 'todo' ? PRODUCTS.length : PRODUCTS.filter((p) => p.cat === c.key).length;
-      return n ? `<button class="chip" type="button" data-mk-filter="${c.key}" aria-pressed="${c.key === _mk.cat}">${T(c.es, c.en)}<sup>${n}</sup></button>` : '';
+      const pool = PRODUCTS.filter((p) => _mk.cond === 'todo' || condOf(p) === _mk.cond);
+      const n = c.key === 'todo' ? pool.length : pool.filter((p) => p.cat === c.key).length;
+      return (n || c.key === 'todo') ? `<button class="chip" type="button" data-mk-filter="${c.key}" aria-pressed="${c.key === _mk.cat}">${T(c.es, c.en)}<sup>${n}</sup></button>` : '';
     }).join('');
   }
   const subs = $('#shopSubs');
@@ -1092,7 +1190,7 @@ function renderMarket(f) {
     else {
       subs.hidden = false;
       subs.setAttribute('aria-label', T('Subcategorías', 'Subcategories'));
-      const inCat = PRODUCTS.filter((p) => p.cat === cat.key);
+      const inCat = PRODUCTS.filter((p) => p.cat === cat.key && (_mk.cond === 'todo' || condOf(p) === _mk.cond));
       const chipsHtml = [{ key: '', es: 'Todo', en: 'All' }].concat(cat.subs).map((s2) => {
         const n = s2.key ? inCat.filter((p) => p.sub === s2.key).length : inCat.length;
         return n ? `<button class="chip" type="button" data-mk-sub="${s2.key || '*'}" aria-pressed="${(s2.key || '') === _mk.sub}">${T(s2.es, s2.en)}<sup>${n}</sup></button>` : '';
@@ -1126,20 +1224,25 @@ function openQuick(id) {
     <div class="qv__body">
       <button class="xbtn qv__close" type="button" data-close-dlg aria-label="${T('Cerrar', 'Close')}">${I.x}</button>
       <div><p class="qv__brand label">${esc(p.brand)}</p><h2 class="dlg__title">${esc(name)}</h2></div>
-      <p class="qv__price">${p.price == null ? T('Precio a consultar', 'Price on request') : money(p.price)}</p>
+      <p class="qv__price">${p.price == null ? T('Precio a consultar', 'Price on request') : priceBlock(p)}</p>
+      ${p.seller ? `<p class="qv__seller">${T('Publicado por', 'Listed by')} <strong>${esc(p.seller)}</strong> · ${T('revisado por Crank', 'checked by Crank')}</p>` : ''}
       ${p.sizes ? `<div class="qv__sizes"><p class="label">${T('Elige tu talla', 'Choose your size')}</p><div class="seg" role="group" aria-label="${T('Talla', 'Size')}">${p.sizes.map((z) => `<button type="button" data-qv-size="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}</div></div>` : ''}
       <dl class="qv__spec">
+        ${p.condition ? `<div><dt>${T('Estado', 'Condition')}</dt><dd>${esc(p.condition)}</dd></div>` : ''}
+        ${p.size ? `<div><dt>${T('Talla', 'Size')}</dt><dd>${esc(p.size)}</dd></div>` : ''}
+        ${p.notes ? `<div><dt>${T('Del vendedor', 'From the seller')}</dt><dd>${esc(p.notes)}</dd></div>` : ''}
         ${attrs.length ? `<div><dt>${T('Características', 'Features')}</dt><dd>${attrs.map(esc).join(', ')}</dd></div>` : ''}
         ${p.ideal ? `<div><dt>${T('Ideal para', 'Ideal for')}</dt><dd>${esc(T(p.ideal, p.idealEn))}</dd></div>` : ''}
-        <div><dt>${T('Disponibilidad', 'Availability')}</dt><dd>${pre
+        <div><dt>${T('Disponibilidad', 'Availability')}</dt><dd>${p.sold ? T('Este producto ya se vendió.', 'This item has sold.') : condOf(p) === 'usado' ? T('Pieza única de segunda mano. Puedes verla en la tienda antes de comprar.', 'One-off pre-owned piece. You can see it in store before buying.') : pre
           ? T('Preventa de la nueva temporada: reserva tu talla por WhatsApp y te avisamos cuando llegue.', 'New season pre-order: reserve your size on WhatsApp and we let you know when it arrives.')
           : T('Te confirmamos disponibilidad, tallas y colores por WhatsApp.', 'We confirm availability, sizes and colours on WhatsApp.')}</dd></div>
         <div><dt>${T('Entrega', 'Delivery')}</dt><dd>${T('Retiro en tienda en Cuenca. Si necesitas envío, lo coordinamos por WhatsApp.', 'Pick up in store in Cuenca. If you need it shipped, we arrange it on WhatsApp.')}</dd></div>
       </dl>
-      <div class="btn-row">
+      ${p.sold ? '' : `<div class="btn-row">
         <button class="btn btn--lima" type="button" data-add="${p.id}">${pre ? T('Reservar en el carrito', 'Reserve in the cart') : T('Añadir al carrito', 'Add to cart')}</button>
         <a class="btn btn--line" id="qvAsk" href="${wa(quickAsk(p))}" target="_blank" rel="noopener">${T('Preguntar por WhatsApp', 'Ask on WhatsApp')}</a>
-      </div>
+      </div>`}
+      ${condOf(p) === 'usado' && !p.sold ? `<form class="qv__offer" data-offer-form="${p.id}"><label class="label" for="offer-${p.id}">${T('Hacer una oferta', 'Make an offer')}</label><div><input id="offer-${p.id}" name="oferta" type="number" min="1" step="1" inputmode="numeric" placeholder="${T('Tu oferta en USD', 'Your offer in USD')}"><button class="btn btn--line btn--sm" type="submit">${T('Enviar oferta', 'Send offer')}</button></div></form>` : ''}
     </div>
   </div>`;
   openDlg('quickDlg');
@@ -1250,6 +1353,8 @@ function marketHandle(t) {
   if (d.qvImg || d.qvSize) { quickPick(t); return true; }
   if (d.qty) { changeQty(d.id, +d.qty); return true; }
   if (d.quick) { openQuick(d.quick); return true; }
+  if (d.mkCond) { renderMarket({ cond: d.mkCond }); return true; }
+  if (t.hasAttribute('data-sell')) { closeDlg($('#quickDlg')); openDlg('sellDlg'); return true; }
   if (d.mkFilter) { renderMarket({ cat: d.mkFilter }); return true; }
   if (d.mkSub) { renderMarket({ sub: d.mkSub === '*' ? '' : d.mkSub }); return true; }
   if (d.mkG) { renderMarket({ g: d.mkG === '*' ? '' : d.mkG }); return true; }
@@ -1468,6 +1573,8 @@ function initDelegation() {
   document.addEventListener('submit', (e) => {
     if (e.target.matches('[data-signup-form]')) { e.preventDefault(); submitSignup(e.target); }
     if (e.target.matches('[data-photos-form]')) { e.preventDefault(); submitPhotos(e.target); }
+    if (e.target.matches('[data-sell-form]')) { e.preventDefault(); submitSell(e.target); }
+    if (e.target.matches('[data-offer-form]')) { e.preventDefault(); submitOffer(e.target); }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closeCart(); toggleMenu(false); }
@@ -1479,7 +1586,7 @@ function initDelegation() {
 let _navSync = null;
 function renderAll() {
   renderChrome(); applyLang(); renderGlobalsText();
-  renderServices(); { const q = new URLSearchParams(location.search); renderMarket(q.get('cat') ? { cat: q.get('cat'), sub: q.get('sub') || '' } : null); } renderTracker(); renderRouteLists(); renderRodadas(); renderNextRide(); renderVotes(); renderTrip();
+  renderServices(); { const q = new URLSearchParams(location.search); renderMarket({ cond: ['nuevo', 'anterior', 'usado'].includes(q.get('tipo')) ? q.get('tipo') : 'todo', ...(q.get('cat') ? { cat: q.get('cat'), sub: q.get('sub') || '' } : {}) }); if (q.get('vender') != null && document.getElementById('sellDlg')) openDlg('sellDlg'); } renderTracker(); renderRouteLists(); renderRodadas(); renderNextRide(); renderVotes(); renderTrip();
   renderStatus(); if (_navSync) _navSync();
   if ($('#advisorDlg') && $('#advisorDlg').open) renderAdvisor();
 }

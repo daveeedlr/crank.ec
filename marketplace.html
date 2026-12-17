@@ -11,14 +11,14 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marketplace: bicis, indumentaria, cascos y más | Crank</title>
-<meta name="description" content="Bicis Pinarello y Cube, indumentaria Universal Colours, cascos Kask, gafas Koo, llantas Maxxis y Continental y nutrición Styrkr en Cuenca. Arma tu carrito y te confirmamos precio, tallas y disponibilidad por WhatsApp.">
+<title>Marketplace: nuevo, temporadas anteriores y usado | Crank</title>
+<meta name="description" content="Marketplace de Crank en Cuenca: productos nuevos de Pinarello, Cube, Universal Colours, Kask, Koo, Maxxis y Continental, temporadas anteriores y bicis, ropa y equipo usados. Vende lo que ya no usas: Crank lo revisa y lo publica.">
 <link rel="canonical" href="https://crankec.com/marketplace.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crank EC">
 <meta property="og:locale" content="es_EC">
 <meta property="og:title" content="Marketplace: bicis, indumentaria, cascos y más | Crank">
-<meta property="og:description" content="Bicis Pinarello y Cube, indumentaria Universal Colours, cascos Kask, gafas Koo, llantas Maxxis y Continental y nutrición Styrkr en Cuenca. Arma tu carrito y te confirmamos precio, tallas y disponibilidad por WhatsApp.">
+<meta property="og:description" content="Marketplace de Crank en Cuenca: productos nuevos de Pinarello, Cube, Universal Colours, Kask, Koo, Maxxis y Continental, temporadas anteriores y bicis, ropa y equipo usados. Vende lo que ya no usas: Crank lo revisa y lo publica.">
 <meta property="og:url" content="https://crankec.com/marketplace.html">
 <meta property="og:image" content="https://crankec.com/img/pinarello-perfil.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,37 +32,85 @@
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div id="site-header"></div>
 <main id="contenido">
-<header class="phero"><div class="phero__grid">
-  <div class="phero__text">
-    <h1 class="phero__title display">Market<br>place</h1>
-    <p class="lede" data-en="Bikes, apparel, helmets, eyewear, tyres and nutrition from the brands we work with. Put together your cart and we confirm price, sizes and availability on WhatsApp.">Bicis, indumentaria, cascos, gafas, llantas y nutrición de las marcas con las que trabajamos. Arma tu carrito y te confirmamos precio, tallas y disponibilidad por WhatsApp.</p>
+<header class="hero mkhero" aria-labelledby="mk-h1">
+  <img class="mkhero__img" src="img/equipo-crank.jpg" srcset="img/sm/equipo-crank.jpg 640w, img/equipo-crank.jpg 1800w" sizes="100vw" alt="Ciclistas de Crank abrazados después de una rodada" width="1800" height="1200" fetchpriority="high">
+  <div class="hero__shade"></div>
+  <div class="wrap mkhero__cap">
+    <p class="label mkhero__kicker" data-en="New, previous seasons and pre-owned">Nuevo, temporadas anteriores y usado</p>
+    <h1 class="display mkhero__title" id="mk-h1" data-en="Crank marketplace">Marketplace Crank</h1>
+    <p class="lede mkhero__lede" data-en="Buy the brands we ride with, find previous-season pieces and give a second life to the bikes and gear you no longer use.">Compra las marcas con las que rodamos, encuentra piezas de temporadas anteriores y dale una segunda vida a las bicis y el equipo que ya no usas.</p>
     <div class="btn-row">
-      <a href="#catalogo" class="btn btn--lima"><span data-en="See the catalogue">Ver el catálogo</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
-      <a href="#" class="btn btn--line" data-advisor="compra" data-en="Help me choose">Ayúdame a elegir</a>
+      <a href="#catalogo" class="btn btn--lima"><span data-en="Shop">Comprar</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <button class="btn btn--glass" type="button" data-sell data-en="Sell">Vender</button>
     </div>
-    <ul class="phero__facts label"><li data-en="Official Pinarello and Cube dealer">Distribución oficial Pinarello y Cube</li><li data-en="Universal Colours in Ecuador">Universal Colours en Ecuador</li><li data-en="Brand warranty">Garantía de marca</li><li data-en="Pick up in store">Retiro en tienda</li></ul>
   </div>
-  <div class="phero__media"><img src="img/pinarello-frontal.jpg" srcset="img/sm/pinarello-frontal.jpg 640w, img/pinarello-frontal.jpg 753w" sizes="(max-width: 860px) 100vw, 42vw" alt="Bicicleta de ruta Pinarello" width="753" height="1100" fetchpriority="high" decoding="async"></div>
-</div></header>
+</header>
 
-<section class="sec" id="catalogo" aria-labelledby="cat-t"><div class="wrap">
-  <div class="sec-head">
-    <h2 class="h2" id="cat-t" data-en="Shop by category.">Compra por categoría.</h2>
-    <p data-en="Pick a category, then narrow it down. Universal Colours new season is on pre-order: choose your size and reserve it on WhatsApp. We confirm price and availability for everything.">Elige una categoría y afina la búsqueda. La nueva temporada de Universal Colours está en preventa: elige tu talla y resérvala por WhatsApp. De todo te confirmamos precio y disponibilidad.</p>
+<section class="sec mkshop" id="catalogo" aria-labelledby="mkTitle"><div class="wrap">
+  <div class="mkshop__head">
+    <h2 class="h2" id="mkTitle" data-en="Shop all">Compra todo</h2>
+    <p class="label mkshop__count" id="mkCount" aria-live="polite"></p>
   </div>
+  <div class="tabs mk-conds" id="mkConds" role="tablist" aria-label="Tipo de producto"></div>
   <div class="chips" id="shopFilters" role="group"></div>
   <div class="mk-subs" id="shopSubs" role="group" hidden></div>
-  <div class="grid-products" id="productsGrid" aria-live="polite"></div>
+  <div class="mkgrid" id="productsGrid" aria-live="polite"></div>
 </div></section>
 
-<section class="sec sec--sand" id="como-comprar" aria-labelledby="como-t"><div class="wrap">
-  <div class="sec-head"><h2 class="h2" id="como-t" data-en="How buying works.">Cómo comprar.</h2></div>
-  <ol class="steps">
-    <li><h3 class="h3" data-en="Build your cart">Arma tu carrito</h3><p data-en="Add what you are interested in, from a bike to a gel for the ride.">Añade lo que te interesa, desde una bici hasta un gel para la rodada.</p></li>
-    <li><h3 class="h3" data-en="We confirm">Te confirmamos</h3><p data-en="We reply on WhatsApp with price, sizes and availability. If we do not have it, we help you find it.">Te respondemos por WhatsApp con precio, tallas y disponibilidad. Si no lo tenemos, te ayudamos a conseguirlo.</p></li>
-    <li><h3 class="h3" data-en="Pay and pick up">Pagas y retiras</h3><p data-en="Pay in store or by bank transfer and pick it up at Crank. The coffee is on the house.">Pagas en tienda o por transferencia y lo retiras en Crank. El café va por la casa.</p></li>
-  </ol>
+<section class="sec sec--sand" id="como-funciona" aria-labelledby="como-t"><div class="wrap">
+  <div class="sec-head">
+    <h2 class="h2" id="como-t" data-en="How it works.">Cómo funciona.</h2>
+    <p data-en="Everything is arranged with Crank on WhatsApp. No accounts, no fees for buyers.">Todo se coordina con Crank por WhatsApp. Sin cuentas ni registros.</p>
+  </div>
+  <div class="mkhow">
+    <div class="mkhow__col">
+      <p class="label mkhow__kicker" data-en="To sell">Para vender</p>
+      <ol class="steps steps--stack">
+        <li><h3 class="h3" data-en="Tell us what you have">Cuéntanos qué tienes</h3><p data-en="Fill in the form with brand, size, condition and the price you expect, and send us photos on WhatsApp. Bikes, apparel and gear.">Llena el formulario con marca, talla, estado y el precio que esperas, y envíanos fotos por WhatsApp. Bicis, ropa y equipo.</p></li>
+        <li><h3 class="h3" data-en="We check it and list it">Lo revisamos y lo publicamos</h3><p data-en="Crank checks the item, agrees the price with you and lists it on the marketplace.">Crank revisa el producto, acuerda el precio contigo y lo publica en el marketplace.</p></li>
+        <li><h3 class="h3" data-en="You get paid when it sells">Cobras cuando se vende</h3><p data-en="We pay you the sale price minus Crank's commission. We tell you the conditions before listing.">Te pagamos el precio de venta menos la comisión de Crank. Te contamos las condiciones antes de publicar.</p></li>
+      </ol>
+      <button class="btn btn--ink" type="button" data-sell><span data-en="Sell my item">Vender mi producto</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="mkhow__col">
+      <p class="label mkhow__kicker" data-en="To buy">Para comprar</p>
+      <ol class="steps steps--stack">
+        <li><h3 class="h3" data-en="Build your cart">Arma tu carrito</h3><p data-en="New, previous seasons or pre-owned. Choose your size and add what you like.">Nuevo, temporadas anteriores o usado. Elige tu talla y añade lo que te guste.</p></li>
+        <li><h3 class="h3" data-en="Buy or make an offer">Compra o haz una oferta</h3><p data-en="On pre-owned items you can make an offer. We confirm price and availability on WhatsApp.">En los usados puedes hacer una oferta. Te confirmamos precio y disponibilidad por WhatsApp.</p></li>
+        <li><h3 class="h3" data-en="Pay and pick up">Pagas y retiras</h3><p data-en="Pay in store or by bank transfer and pick it up at Crank. You can see pre-owned items in store first.">Pagas en tienda o por transferencia y lo retiras en Crank. Los usados los puedes ver en la tienda antes.</p></li>
+      </ol>
+      <a class="btn btn--line" href="#catalogo"><span data-en="Shop now">Comprar ahora</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
 </div></section>
+
+<dialog class="dlg dlg--wide" id="sellDlg" aria-labelledby="sellTitle">
+  <div class="dlg__in">
+    <div class="dlg__head">
+      <div><p class="label mkhow__kicker" data-en="Second life">Segunda vida</p><h2 class="dlg__title" id="sellTitle" data-en="Sell my item">Vender mi producto</h2></div>
+      <button class="xbtn" type="button" data-close-dlg aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <p class="lede" data-en="Tell us about your item. The message opens in WhatsApp: attach the photos there and Crank gets back to you with the conditions.">Cuéntanos de tu producto. El mensaje se abre en WhatsApp: adjunta ahí las fotos y Crank te responde con las condiciones.</p>
+    <form class="form" data-sell-form>
+      <div class="field"><label for="s-nombre" data-en="Name">Nombre</label><input id="s-nombre" name="nombre" type="text" required autocomplete="name"></div>
+      <div class="field"><label for="s-tel">WhatsApp</label><input id="s-tel" name="telefono" type="tel" required autocomplete="tel" placeholder="+593 99 999 9999"></div>
+      <div class="field"><label for="s-tipo" data-en="What are you selling?">¿Qué vendes?</label><select id="s-tipo" name="tipo" required>
+        <option value="Bicicleta">Bicicleta</option><option value="Indumentaria">Indumentaria</option><option value="Casco o gafas">Casco o gafas</option><option value="Componentes o llantas">Componentes o llantas</option><option value="Accesorios">Accesorios</option><option value="Otro">Otro</option></select></div>
+      <div class="field"><label for="s-marca" data-en="Brand and model">Marca y modelo</label><input id="s-marca" name="marca" type="text" required placeholder="Ej: Cube Nuroad, jersey Universal Colours"></div>
+      <div class="field"><label for="s-talla" data-en="Size or frame size &lt;i&gt;(optional)&lt;/i&gt;">Talla o talla de cuadro <i>(opcional)</i></label><input id="s-talla" name="talla" type="text" placeholder="Ej: M, 54 cm"></div>
+      <div class="field"><label for="s-estado" data-en="Condition">Estado</label><select id="s-estado" name="estado" required>
+        <option value="Nuevo con etiqueta">Nuevo con etiqueta</option><option value="Como nuevo">Como nuevo</option><option value="Muy bueno" selected>Muy bueno</option><option value="Bueno">Bueno</option><option value="Con detalles">Con detalles</option></select></div>
+      <div class="field"><label for="s-precio" data-en="Price you expect (USD)">Precio que esperas (USD)</label><input id="s-precio" name="precio" type="number" min="1" step="1" required inputmode="numeric"></div>
+      <div class="field"><label for="s-pvp" data-en="Original price (USD) &lt;i&gt;(optional)&lt;/i&gt;">Precio original (USD) <i>(opcional)</i></label><input id="s-pvp" name="pvp" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div class="field"><label for="s-anio" data-en="Year bought &lt;i&gt;(optional)&lt;/i&gt;">Año de compra <i>(opcional)</i></label><input id="s-anio" name="anio" type="number" min="1990" max="2030" inputmode="numeric"></div>
+      <div class="field field--full"><label for="s-msg" data-en="Details &lt;i&gt;(optional)&lt;/i&gt;">Detalles <i>(opcional)</i></label><textarea id="s-msg" name="mensaje" data-en-ph="How much it was used, any marks, what is included..." placeholder="Cuánto se usó, si tiene detalles, qué incluye..."></textarea></div>
+      <div class="form__foot field--full">
+        <button class="btn btn--lima" type="submit" data-en="Send on WhatsApp">Enviar por WhatsApp</button>
+        <p class="form__note" data-en="Crank checks every item before listing it. We pay the sale price minus Crank's commission.">Crank revisa cada producto antes de publicarlo. Pagamos el precio de venta menos la comisión de Crank.</p>
+      </div>
+    </form>
+  </div>
+</dialog>
 
 <section class="sec--lima band" aria-labelledby="mk-cta-t"><div class="wrap band__in">
   <div><h2 class="display band__title" id="mk-cta-t" data-en="Not sure which one?">¿No sabes cuál elegir?</h2><p data-en="Answer a few quick questions and we get back to you with a recommendation.">Responde unas preguntas rápidas y te respondemos con una recomendación.</p></div>
